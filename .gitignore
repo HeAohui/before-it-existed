@@ -1,0 +1,26 @@
+# Ignore all large media assets (video, audio, images) so GitHub stays fast & lightweight
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.psd
+
+# Ignore temp build folders & macOS metadata
+.DS_Store
+_build_tmp/
+_shorts_subs/
+__pycache__/
+*.pyc
+素材-水粉图/
+素材-动态视频/
+素材-配音/
+频道视觉资产/
