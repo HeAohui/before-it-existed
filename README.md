@@ -12,5 +12,7 @@
   - [docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md](docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md) — 24 镜精确时间轴、全套水粉 Prompt、10 条动态视频质检与 FFmpeg 精确裁切规则
   - [闹钟-英文/build_ep01.py](闹钟-英文/build_ep01.py) — Python + FFmpeg 全自动剪辑脚本
   - [闹钟-英文/成片输出/EP01_AlarmClock_EN.srt](闹钟-英文/成片输出/EP01_AlarmClock_EN.srt) — 英文外挂字幕
+- **第二期《制冷与冰箱进化史》**（🎬 制作中）
+  - [docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) — 史实核查、英文长/短脚本、ElevenLabs 一键复制纯台词、中文稿
 
 > ℹ️ 为保持仓库轻量，所有大体积音视频与图片素材（`.mp4` / `.mp3` / `.jpg`）均已通过 `.gitignore` 保留在本地硬盘，仅同步文档、脚本与字幕。
