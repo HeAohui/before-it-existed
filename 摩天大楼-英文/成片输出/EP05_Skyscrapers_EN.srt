@@ -1,0 +1,228 @@
+1
+00:00:00,800 --> 00:00:08,853
+Look up in any modern city, and you'll see towers of glass and steel punching straight through the clouds—without a second thought.
+
+2
+00:00:08,903 --> 00:00:15,224
+Yet for five thousand years of civilization, humans could barely build higher than five or six stories.
+
+3
+00:00:15,274 --> 00:00:21,348
+Not because we lacked imagination... but because gravity and exhaustion trapped us near the ground.
+
+4
+00:00:21,398 --> 00:00:26,977
+Which raises a wild engineering question: How did humanity climb out of caves and mud huts—
+
+5
+00:00:27,027 --> 00:00:33,101
+and why couldn't skyscrapers exist until two completely different inventions collided in the 1850s?
+
+6
+00:00:33,151 --> 00:00:37,492
+One was a fiery blast of air that turned brittle iron into cheap steel.
+
+7
+00:00:37,542 --> 00:00:44,111
+The other was a fearless inventor who stood on a suspended platform in front of a terrified New York crowd—
+
+8
+00:00:44,161 --> 00:00:47,451
+and ordered his assistant to cut the rope with an axe.
+
+9
+00:00:47,501 --> 00:00:54,750
+Just like every great breakthrough, each leap upward was forced into existence by the fatal flaw of the one before it.
+
+10
+00:00:55,542 --> 00:01:04,845
+Our very first homes weren't built at all—they were caves. Safe from storms and predators, until you had to follow migrating herds across open plains.
+
+11
+00:01:04,895 --> 00:01:09,148
+So early humans built portable tents of mammoth bone and animal hide.
+
+12
+00:01:09,198 --> 00:01:16,381
+Once farming let us settle down, we stacked sun-dried mud bricks, timber, and later carved stone and Roman concrete—
+
+13
+00:01:16,431 --> 00:01:21,245
+creating the world's first apartment blocks, rising four or five stories tall.
+
+14
+00:01:21,295 --> 00:01:29,663
+And right there, human cities hit a brutal ceiling. For millennia, almost every building worked the exact same way: load-bearing walls.
+
+15
+00:01:29,713 --> 00:01:35,338
+The outer brick or stone walls carried the entire weight of the roof and every floor above.
+
+16
+00:01:35,388 --> 00:01:42,384
+Want to build higher? You had to make the bottom walls thicker and thicker so the building wouldn't crush itself.
+
+17
+00:01:42,434 --> 00:01:47,497
+By 1891, Chicago's Monadnock Building pushed brick to its absolute physical limit.
+
+18
+00:01:47,547 --> 00:01:58,285
+To reach just 16 stories, its ground-floor brick walls had to be nearly six feet thick—eating up priceless street-level space and turning windows into narrow fortress slits.
+
+19
+00:01:58,335 --> 00:02:05,892
+Build much higher with brick, and the ground floor would literally become a solid block of stone with no room left inside.
+
+20
+00:02:06,709 --> 00:02:14,409
+Even if architects had figured out how to build a twenty-story tower in 1850, nobody would have rented the upper floors.
+
+21
+00:02:14,459 --> 00:02:20,803
+Before elevators, climbing six flights of stairs in heavy boots with groceries and coal was misery.
+
+22
+00:02:20,853 --> 00:02:30,296
+In 19th-century cities, the wealthiest families lived on the second floor—while the top floors were the cheapest, most undesirable garrets in town.
+
+23
+00:02:30,346 --> 00:02:41,469
+Steam hoists already existed for lifting heavy warehouse freight, but people were terrified to ride them. If a rope snapped, the platform plummeted straight to the basement.
+
+24
+00:02:41,519 --> 00:02:46,313
+Then came May 1854, at the New York World's Fair inside the Crystal Palace.
+
+25
+00:02:46,363 --> 00:02:52,384
+An inventor named Elisha Graves Otis rode an open elevator platform high above a packed crowd.
+
+26
+00:02:52,434 --> 00:02:58,906
+Then, to everyone's horror, he shouted for his assistant to cut the single hoisting rope with an axe.
+
+27
+00:02:58,956 --> 00:03:06,011
+The rope snapped. The crowd gasped. The platform dropped... just a couple of inches—and locked dead in midair.
+
+28
+00:03:06,061 --> 00:03:14,600
+The secret was brilliantly simple: a stiff wagon spring held two iron teeth away from notched rails as long as the rope pulled tight.
+
+29
+00:03:14,650 --> 00:03:20,348
+The instant the rope broke, the spring snapped outward, jamming the teeth into the rails.
+
+30
+00:03:20,398 --> 00:03:25,062
+Otis tipped his hat and calmly declared: "All safe, gentlemen, all safe!"
+
+31
+00:03:25,112 --> 00:03:31,779
+Overnight, Otis flipped real estate upside down—turning the dreaded top floor into the luxury penthouse.
+
+32
+00:03:32,626 --> 00:03:39,894
+Now humanity could ride up to the sky safely—we just needed a way to build up there without six-foot-thick walls.
+
+33
+00:03:39,944 --> 00:03:50,515
+Just two years after Otis's stunt, in 1856, British inventor Henry Bessemer patented a revolutionary furnace that blasted cold air straight through molten pig iron—
+
+34
+00:03:50,565 --> 00:03:58,222
+burning away impurities in minutes and mass-producing strong, flexible, affordable steel for the first time in history.
+
+35
+00:03:58,272 --> 00:04:05,928
+Steel was a structural miracle: far lighter than stone, yet absurdly strong under both crushing weight and fierce wind.
+
+36
+00:04:05,978 --> 00:04:15,513
+Then in 1885, in rapidly rebuilding Chicago, architect William Le Baron Jenney put all the pieces together in the ten-story Home Insurance Building—
+
+37
+00:04:15,563 --> 00:04:19,982
+widely celebrated as the world's first modern metal-frame skyscraper.
+
+38
+00:04:20,032 --> 00:04:30,085
+Instead of making thick outer walls hold up the building, Jenney built an internal iron-and-steel skeleton—like a giant birdcage—to carry the entire weight.
+
+39
+00:04:30,135 --> 00:04:38,115
+The outer brick and stone became nothing more than a thin "curtain wall" hung onto the frame just to keep out rain and wind.
+
+40
+00:04:38,165 --> 00:04:48,736
+Suddenly, ground-floor walls shrank from six feet thick to a few inches. Giant glass windows flooded offices with daylight. Gravity's ancient ceiling was shattered.
+
+41
+00:04:49,584 --> 00:04:55,042
+Once steel skeletons and safety elevators joined forces, cities erupted vertically.
+
+42
+00:04:55,092 --> 00:05:05,394
+By the 1930s, Manhattan's steel frames soared past a hundred stories—from the gleaming Art Deco spire of the Chrysler Building to the Empire State Building.
+
+43
+00:05:05,444 --> 00:05:09,177
+Yet climbing higher unlocked a brand-new enemy: the wind.
+
+44
+00:05:09,227 --> 00:05:20,458
+Half a kilometer above the ground, howling gusts slam into a tower like invisible ocean waves—making tall steel frames sway enough to give office workers motion sickness.
+
+45
+00:05:20,508 --> 00:05:32,934
+Engineers fought back with sculpted aerodynamics, deep concrete-and-steel cores, and massive hundred-ton pendulum dampers suspended near the top of supertall towers to cancel out the sway.
+
+46
+00:05:32,984 --> 00:05:42,423
+That evolution reached its breathtaking peak in 2010 with Dubai's Burj Khalifa—soaring 828 meters, more than half a mile straight into the sky,
+
+47
+00:05:42,473 --> 00:05:52,974
+stabilized by a stepped Y-shaped buttressed core that confuses swirling winds, and served by double-deck elevators rocketing upward at ten meters every second.
+
+48
+00:05:53,876 --> 00:05:59,055
+Skyscrapers didn't just change skylines—they rewired how humanity shares the planet.
+
+49
+00:05:59,105 --> 00:06:05,092
+By stacking millions of homes, offices, and laboratories vertically onto tiny footprints of land,
+
+50
+00:06:05,142 --> 00:06:12,187
+high-rise engineering allowed modern megacities to flourish without paving over every forest and farm around them.
+
+51
+00:06:12,237 --> 00:06:19,283
+All because two completely separate problems—how to carry crushing weight, and how to lift humans without falling—
+
+52
+00:06:19,333 --> 00:06:23,826
+found their answers within twenty-four months of each other in the 1850s.
+
+53
+00:06:24,626 --> 00:06:31,504
+So the next time you step into an elevator, press floor forty, and feel that effortless silent glide upward...
+
+54
+00:06:31,554 --> 00:06:41,581
+remember it took five thousand years of crushing brick walls, a roaring steel furnace, and a brave inventor cutting his own rope just to let us live in the sky.
+
+55
+00:06:41,631 --> 00:06:46,052
+If you love tracing the hidden evolution of everyday things, subscribe—
+
+56
+00:06:46,102 --> 00:06:54,617
+next time, we're looking right in front of our eyes, to uncover how billions of blurry-eyed humans survived before eyeglasses existed...
+
+57
+00:06:54,667 --> 00:07:00,096
+from medieval crystal "reading stones" to Benjamin Franklin slicing two lenses in half.
+
