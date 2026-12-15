@@ -1,18 +1,39 @@
-# Before It Existed — 频道知识库与制作工坊
+# Before It Existed — 频道知识库与全自动制作工坊
 
 > **YouTube 频道**：`Before It Existed`（*The Hidden Evolution of Everyday Things*）
 > **核心定位**：复古杂志水粉（Mid-century Editorial Gouache / TED-Ed）画风 + 「痛点 → 发明 → 新痛点 → 下一代」严密因果进化史。
+> **制作效率**：已打通 **ElevenLabs MCP + Google Flow 零上传（23 张 2K 图 `0 点数` + 10 段 Veo 视频）+ Python/FFmpeg/Swift** 45–50 分钟无人值守全自动产线！
+
+---
+
+## 🤖 更换 AI 工具时的「一键交接指令」
+
+如果以后换了新对话或新的 AI 助手（Claude Code / Cursor / Antigravity / Gemini CLI 等），**直接把下面这段话发给它，它立刻就能按同一标准无缝接着做下一期**：
+
+```text
+请先完整阅读 /Users/hectorhe/万物进化/docs/03-AI全自动制作流水线操作手册.md 和 /Users/hectorhe/万物进化/docs/01-频道策划与选题库.md，然后按手册标准流程开始制作下一期视频（先核实史实、确认 ElevenLabs 额度，再全自动推进）。
+```
+
+---
 
 ## 📁 仓库目录结构
 
-- **[docs/01-频道策划与选题库.md](docs/01-频道策划与选题库.md)** — 频道定位、YouTube AI 合规底线、首批 5 大选题与因果链备忘
-- **[docs/02-单人中英双版标准化SOP.md](docs/02-单人中英双版标准化SOP.md)** — 7 阶段标准化制作 SOP + EP01 实战沉淀防坑清单
-- **第一期《闹钟进化史》**（英文版已上线 ✅｜中文版待补配音 📝）
-  - [docs/episodes/EP01-闹钟进化史/01-脚本与发布物料.md](docs/episodes/EP01-闹钟进化史/01-脚本与发布物料.md) — 画风规范、中英双语长/短脚本、ElevenLabs 一键复制纯台词、配音时长质检、YouTube 发布全套物料
-  - [docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md](docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md) — 24 镜精确时间轴、全套水粉 Prompt、10 条动态视频质检与 FFmpeg 精确裁切规则
-  - [闹钟-英文/build_ep01.py](闹钟-英文/build_ep01.py) — Python + FFmpeg 全自动剪辑脚本
-  - [闹钟-英文/成片输出/EP01_AlarmClock_EN.srt](闹钟-英文/成片输出/EP01_AlarmClock_EN.srt) — 英文外挂字幕
-- **第二期《制冷与冰箱进化史》**（🎬 制作中）
-  - [docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) — 史实核查、英文长/短脚本、ElevenLabs 一键复制纯台词、中文稿
+### 核心规范文档
+- **[docs/03-AI全自动制作流水线操作手册.md](docs/03-AI全自动制作流水线操作手册.md)** ⭐ **（新 AI 必读！）** 端到端零人工介入操作手册、工具参数、防坑规则与 YouTube 发布清单
+- **[docs/01-频道策划与选题库.md](docs/01-频道策划与选题库.md)** — 频道定位、YouTube AI 合规底线、选题库与因果链备忘
+- **[docs/02-单人中英双版标准化SOP.md](docs/02-单人中英双版标准化SOP.md)** — 早期 7 阶段制作 SOP 备忘
 
-> ℹ️ 为保持仓库轻量，所有大体积音视频与图片素材（`.mp4` / `.mp3` / `.jpg`）均已通过 `.gitignore` 保留在本地硬盘，仅同步文档、脚本与字幕。
+### 已制作剧集归档（英文长视频 + 配套 Shorts + 封面 + SRT）
+- **EP01《闹钟进化史》**（✅ 英文版已上线｜中文版待补配音）
+  - [脚本与发布物料](docs/episodes/EP01-闹钟进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep01.py](闹钟-英文/build_ep01.py) · [SRT](闹钟-英文/成片输出/EP01_AlarmClock_EN.srt)
+- **EP02《制冷与冰箱进化史》**（✅ 英文版已上线｜中文版待补配音）
+  - [脚本与发布物料](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP02-制冷与冰箱进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep02.py](冰箱-英文/build_ep02.py) · [SRT](冰箱-英文/成片输出/EP02_BeforeRefrigerators_EN.srt)
+- **EP03《镜子进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
+  - [脚本与发布物料](docs/episodes/EP03-镜子进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP03-镜子进化史/02-22镜分镜表与动态视频清单.md) · [build_ep03.py](镜子-英文/build_ep03.py) · [SRT](镜子-英文/成片输出/EP03_BeforeMirrors_EN.srt)
+- **EP04《锁与钥匙进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
+  - [脚本与发布物料](docs/episodes/EP04-锁与钥匙进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP04-锁与钥匙进化史/02-22镜分镜表与动态视频清单.md) · [build_ep04.py](锁与钥匙-英文/build_ep04.py) · [SRT](锁与钥匙-英文/成片输出/EP04_BeforeKeys_EN.srt)
+- **EP05《人类居住与摩天大楼进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
+  - [脚本与发布物料](docs/episodes/EP05-摩天大楼与人类居住进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP05-摩天大楼与人类居住进化史/02-22镜分镜表与动态视频清单.md) · [build_ep05.py](摩天大楼-英文/build_ep05.py) · [SRT](摩天大楼-英文/成片输出/EP05_Skyscrapers_EN.srt)
+- **EP06《眼镜进化史》**（📝 下一期已排入选题库并已在 EP05 片尾预告）
+
+> ℹ️ 为保持仓库轻量，所有大体积音视频与图片素材（`.mp4` / `.mp3` / `.jpg`）均已通过 `.gitignore` 保留在本地硬盘，仅同步文档、自动化剪辑脚本与 `.srt` 字幕。
