@@ -25,15 +25,15 @@
 
 ### 已制作剧集归档（英文长视频 + 配套 Shorts + 封面 + SRT）
 - **EP01《闹钟进化史》**（✅ 英文版已上线｜中文版待补配音）
-  - [脚本与发布物料](docs/episodes/EP01-闹钟进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep01.py](闹钟-英文/build_ep01.py) · [SRT](闹钟-英文/成片输出/EP01_AlarmClock_EN.srt)
+  - [脚本与发布物料](docs/episodes/EP01-闹钟进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep01.py](001-闹钟-英文/build_ep01.py) · [SRT](001-闹钟-英文/成片输出/EP01_AlarmClock_EN.srt)
 - **EP02《制冷与冰箱进化史》**（✅ 英文版已上线｜中文版待补配音）
-  - [脚本与发布物料](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP02-制冷与冰箱进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep02.py](冰箱-英文/build_ep02.py) · [SRT](冰箱-英文/成片输出/EP02_BeforeRefrigerators_EN.srt)
+  - [脚本与发布物料](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP02-制冷与冰箱进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep02.py](002-冰箱-英文/build_ep02.py) · [SRT](002-冰箱-英文/成片输出/EP02_BeforeRefrigerators_EN.srt)
 - **EP03《镜子进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
-  - [脚本与发布物料](docs/episodes/EP03-镜子进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP03-镜子进化史/02-22镜分镜表与动态视频清单.md) · [build_ep03.py](镜子-英文/build_ep03.py) · [SRT](镜子-英文/成片输出/EP03_BeforeMirrors_EN.srt)
+  - [脚本与发布物料](docs/episodes/EP03-镜子进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP03-镜子进化史/02-22镜分镜表与动态视频清单.md) · [build_ep03.py](003-镜子-英文/build_ep03.py) · [SRT](003-镜子-英文/成片输出/EP03_BeforeMirrors_EN.srt)
 - **EP04《锁与钥匙进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
-  - [脚本与发布物料](docs/episodes/EP04-锁与钥匙进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP04-锁与钥匙进化史/02-22镜分镜表与动态视频清单.md) · [build_ep04.py](锁与钥匙-英文/build_ep04.py) · [SRT](锁与钥匙-英文/成片输出/EP04_BeforeKeys_EN.srt)
+  - [脚本与发布物料](docs/episodes/EP04-锁与钥匙进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP04-锁与钥匙进化史/02-22镜分镜表与动态视频清单.md) · [build_ep04.py](004-锁与钥匙-英文/build_ep04.py) · [SRT](004-锁与钥匙-英文/成片输出/EP04_BeforeKeys_EN.srt)
 - **EP05《人类居住与摩天大楼进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
-  - [脚本与发布物料](docs/episodes/EP05-摩天大楼与人类居住进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP05-摩天大楼与人类居住进化史/02-22镜分镜表与动态视频清单.md) · [build_ep05.py](摩天大楼-英文/build_ep05.py) · [SRT](摩天大楼-英文/成片输出/EP05_Skyscrapers_EN.srt)
+  - [脚本与发布物料](docs/episodes/EP05-摩天大楼与人类居住进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP05-摩天大楼与人类居住进化史/02-22镜分镜表与动态视频清单.md) · [build_ep05.py](005-摩天大楼-英文/build_ep05.py) · [SRT](005-摩天大楼-英文/成片输出/EP05_Skyscrapers_EN.srt)
 - **EP06《眼镜进化史》**（📝 下一期已排入选题库并已在 EP05 片尾预告）
 
 > ℹ️ 为保持仓库轻量，所有大体积音视频与图片素材（`.mp4` / `.mp3` / `.jpg`）均已通过 `.gitignore` 保留在本地硬盘，仅同步文档、自动化剪辑脚本与 `.srt` 字幕。

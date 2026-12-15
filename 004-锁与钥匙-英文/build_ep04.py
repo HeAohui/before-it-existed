@@ -12,7 +12,7 @@ import json
 import subprocess
 import shutil
 
-BASE = "/Users/hectorhe/万物进化/锁与钥匙-英文"
+BASE = "/Users/hectorhe/万物进化/004-锁与钥匙-英文"
 IMG_DIR = os.path.join(BASE, "素材-水粉图")
 VID_DIR = os.path.join(BASE, "素材-动态视频")
 AUD_DIR = os.path.join(BASE, "素材-配音")

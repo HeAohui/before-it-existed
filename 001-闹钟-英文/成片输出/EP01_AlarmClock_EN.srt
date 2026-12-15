@@ -1,0 +1,550 @@
+1
+00:00:01,200 --> 00:00:04,071
+If your heart rate just
+spiked... I'm sorry.
+
+2
+00:00:04,121 --> 00:00:10,112
+Every morning, billions of us are violently
+dragged out of sleep by a tiny glass rectangle.
+
+3
+00:00:10,162 --> 00:00:14,493
+We hate it. Yet without it,
+modern life would completely collapse.
+
+4
+00:00:14,543 --> 00:00:17,082
+Which raises a weirdly simple question:
+
+5
+00:00:17,132 --> 00:00:21,529
+Before alarm clocks existed...
+how did anyone ever wake up on time?
+
+6
+00:00:21,579 --> 00:00:26,110
+Because for thousands of years,
+humans didn't just hope for the best.
+
+7
+00:00:26,160 --> 00:00:31,288
+To beat sleep, we built hydraulic whistles,
+rigged candles with falling nails,
+
+8
+00:00:31,338 --> 00:00:35,735
+and even paid strangers to shoot
+dried peas at our bedroom windows.
+
+9
+00:00:35,785 --> 00:00:37,196
+And the craziest part?
+
+10
+00:00:37,246 --> 00:00:42,241
+Every single invention was triggered
+by the fatal flaw of the one before it.
+
+11
+00:00:42,462 --> 00:00:46,314
+For most of human history,
+you didn't need a clock to wake up—
+
+12
+00:00:46,364 --> 00:00:48,706
+you had the sun, and you had roosters.
+
+13
+00:00:48,756 --> 00:00:51,601
+In an agrarian world,
+that was usually enough.
+
+14
+00:00:51,651 --> 00:00:55,440
+You worked when it was light,
+and you slept when it was dark.
+
+15
+00:00:55,490 --> 00:01:00,601
+And if you really needed to wake up before
+dawn—say, for a hunt or a long journey—
+
+16
+00:01:00,651 --> 00:01:06,014
+some ancient societies and Indigenous groups
+used the oldest biological hack on Earth:
+
+17
+00:01:06,064 --> 00:01:09,412
+they drank a massive amount
+of water right before bed.
+
+18
+00:01:09,462 --> 00:01:13,881
+Your body can ignore a gentle sunrise.
+It cannot ignore a full bladder.
+
+19
+00:01:13,931 --> 00:01:17,280
+Here was the problem:
+Nature is terrible at schedules.
+
+20
+00:01:17,330 --> 00:01:19,608
+In winter, the sun rises hours later.
+
+21
+00:01:19,658 --> 00:01:23,888
+On a cloudy morning, a rooster might
+crow whenever it feels like it.
+
+22
+00:01:23,938 --> 00:01:26,657
+And drinking water is
+a rough guess at best.
+
+23
+00:01:26,707 --> 00:01:31,818
+As soon as human societies built cities,
+schools, and strict morning appointments,
+
+24
+00:01:31,868 --> 00:01:35,154
+"somewhere around sunrise"
+stopped being good enough.
+
+25
+00:01:35,204 --> 00:01:40,378
+Humanity needed a machine that could measure
+the night—and scream when time was up.
+
+26
+00:01:40,462 --> 00:01:45,244
+Enter ancient Greece—and one of history's
+most famous philosophers: Plato.
+
+27
+00:01:45,294 --> 00:01:49,618
+According to ancient accounts,
+Plato had a classic teacher problem:
+
+28
+00:01:49,668 --> 00:01:54,058
+his students at the Academy kept
+sleeping through his dawn lectures.
+
+29
+00:01:54,108 --> 00:01:58,890
+So around the 4th century BCE, he
+engineered what many historians consider
+
+30
+00:01:58,940 --> 00:02:03,657
+the world's first mechanical alarm:
+a modified water clock, or clepsydra.
+
+31
+00:02:03,707 --> 00:02:06,007
+The physics were brilliantly simple.
+
+32
+00:02:06,057 --> 00:02:11,753
+Water dripped at a steady rate from an upper
+ceramic vessel into a sealed lower chamber.
+
+33
+00:02:11,803 --> 00:02:14,169
+All night long, the water level rose.
+
+34
+00:02:14,219 --> 00:02:19,393
+Just before dawn, it reached a siphon
+tube, rushing rapidly into a final vessel—
+
+35
+00:02:19,443 --> 00:02:23,376
+and forcing all the trapped air
+out through a bronze whistle.
+
+36
+00:02:23,426 --> 00:02:28,338
+Imagine waking up to a giant ceramic
+tea kettle screaming in your courtyard.
+
+37
+00:02:28,388 --> 00:02:30,362
+So why didn't everyone own one?
+
+38
+00:02:30,412 --> 00:02:35,912
+Because Plato's water whistle was huge,
+expensive, and required constant calibration.
+
+39
+00:02:35,962 --> 00:02:41,658
+Water evaporates in summer, freezes in winter,
+and leaks if your pottery isn't airtight.
+
+40
+00:02:41,708 --> 00:02:46,555
+It was a luxury toy for Athenian
+elites—not a solution for ordinary people.
+
+41
+00:02:46,605 --> 00:02:52,301
+Humanity needed an alarm that was cheap,
+portable, and could sit right next to your bed.
+
+42
+00:02:52,379 --> 00:02:58,600
+If you couldn't afford flowing water, you turned to
+something almost every household already had: fire.
+
+43
+00:02:58,650 --> 00:03:01,766
+By the Middle Ages, people
+were using candle clocks—
+
+44
+00:03:01,816 --> 00:03:05,419
+tall wax candles marked with
+evenly spaced horizontal lines.
+
+45
+00:03:05,469 --> 00:03:10,168
+As the wax burned down from one mark to
+the next, you knew an hour had passed.
+
+46
+00:03:10,218 --> 00:03:14,552
+Turning that into an alarm took one
+tiny, genius addition: an iron nail.
+
+47
+00:03:14,602 --> 00:03:18,936
+Before going to sleep, you calculated
+how many hours you wanted to rest,
+
+48
+00:03:18,986 --> 00:03:22,102
+pushed a heavy nail into
+the wax at that exact mark,
+
+49
+00:03:22,152 --> 00:03:24,842
+and placed a metal plate
+or basin underneath.
+
+50
+00:03:24,892 --> 00:03:28,799
+Hours later, the flame melted past
+the nail. Gravity took over...
+
+51
+00:03:28,849 --> 00:03:33,244
+and the nail dropped onto the metal
+dish—waking you up in the pitch dark.
+
+52
+00:03:33,294 --> 00:03:36,958
+It was cheap. It was clever.
+And it had two terrifying flaws.
+
+53
+00:03:37,008 --> 00:03:38,785
+First, you only got one clang.
+
+54
+00:03:38,835 --> 00:03:44,082
+If you were a heavy sleeper and missed that
+single sound, you were sleeping until noon.
+
+55
+00:03:44,132 --> 00:03:50,353
+Second—you were literally leaving an open flame
+burning unattended in a wooden bedroom while you slept.
+
+56
+00:03:50,403 --> 00:03:55,041
+One draft, one knocked-over candle,
+and your alarm clock became a house fire.
+
+57
+00:03:55,091 --> 00:03:58,085
+For centuries, this awkward
+truce with sleep held.
+
+58
+00:03:58,135 --> 00:04:03,565
+Until the 18th century changed everything—and
+turned being five minutes late into a crime.
+
+59
+00:04:03,712 --> 00:04:08,530
+The Industrial Revolution didn't just
+invent factories. It invented punctuality.
+
+60
+00:04:08,580 --> 00:04:13,945
+For the first time in history, millions of
+workers couldn't start their day with the sun.
+
+61
+00:04:13,995 --> 00:04:17,961
+The factory whistle blew at 5:00
+AM sharp—rain, snow, or darkness.
+
+62
+00:04:18,011 --> 00:04:21,064
+If you were late, you lost
+your wages. Or your job.
+
+63
+00:04:21,114 --> 00:04:25,932
+There was just one problem: early mechanical
+clocks were still wildly expensive.
+
+64
+00:04:25,982 --> 00:04:28,609
+A factory worker simply
+couldn't afford one.
+
+65
+00:04:28,659 --> 00:04:34,633
+So Britain and Ireland came up with one of the
+strangest professions in history: the Knocker-Upper.
+
+66
+00:04:34,683 --> 00:04:39,562
+For a few pence a week, a human alarm
+clock would walk the foggy pre-dawn streets
+
+67
+00:04:39,612 --> 00:04:45,099
+carrying a long, flexible bamboo pole—or in
+some towns, a hollow tube used as a pea shooter
+
+68
+00:04:45,149 --> 00:04:47,654
+to fire dried peas at upper-story windows.
+
+69
+00:04:47,704 --> 00:04:48,506
+Tap. Tap. Tap.
+
+70
+00:04:48,556 --> 00:04:53,313
+And unlike a falling candle nail, a
+knocker-upper didn't leave after one sound.
+
+71
+00:04:53,363 --> 00:05:00,128
+They stood outside in the freezing mist and kept tapping
+until you opened the curtain and proved you were awake.
+
+72
+00:05:00,178 --> 00:05:05,422
+Which immediately sparked a legendary British
+riddle—even turned into a tongue-twister:
+
+73
+00:05:05,472 --> 00:05:07,430
+"Who wakes up the knocker-upper?"
+
+74
+00:05:07,480 --> 00:05:10,229
+The surprisingly grim
+answer: usually, nobody.
+
+75
+00:05:10,279 --> 00:05:16,374
+Most knocker-uppers simply stayed awake all night,
+worked their dawn route, and slept during the day.
+
+76
+00:05:16,424 --> 00:05:18,139
+It worked—for over a century.
+
+77
+00:05:18,189 --> 00:05:23,858
+But paying a human being every single morning
+was never going to last once machines got cheap.
+
+78
+00:05:23,962 --> 00:05:31,030
+Ironically, the machine that would eventually kill the
+knocker-upper had already been invented—with one hilarious catch.
+
+79
+00:05:31,080 --> 00:05:36,961
+In 1787, an American clockmaker named Levi Hutchins
+built the first personal mechanical alarm clock,
+
+80
+00:05:37,011 --> 00:05:38,977
+tucked inside a tall pine cabinet.
+
+81
+00:05:39,027 --> 00:05:43,604
+The catch? Hutchins didn't build it to
+sell. He built it strictly for himself—
+
+82
+00:05:43,654 --> 00:05:49,001
+and because he always woke up at 4:00 AM, the
+clock was hard-wired to ring only at 4:00 AM.
+
+83
+00:05:49,051 --> 00:05:52,144
+You couldn't change the time.
+Not by a single minute.
+
+84
+00:05:52,194 --> 00:05:56,474
+It took another sixty years—until
+1847—for French inventor Antoine Redier
+
+85
+00:05:56,524 --> 00:06:03,413
+to patent the first adjustable mechanical alarm clock,
+finally letting ordinary people choose their own wake-up hour.
+
+86
+00:06:03,463 --> 00:06:07,031
+By the late 1800s and early 1900s,
+mass production kicked in.
+
+87
+00:06:07,081 --> 00:06:11,717
+Companies flooded the market with affordable
+twin-bell mechanical alarm clocks.
+
+88
+00:06:11,767 --> 00:06:16,640
+They were loud, ruthless, and put the last
+knocker-uppers out of business for good.
+
+89
+00:06:16,690 --> 00:06:20,317
+And that created a brand-new
+pain point: They were too brutal.
+
+90
+00:06:20,367 --> 00:06:26,248
+Humans had conquered oversleeping—only to discover
+we despised being jolted awake like a fire drill.
+
+91
+00:06:26,298 --> 00:06:32,298
+So in 1956, General Electric-Telechron introduced a
+tiny button that would ruin our willpower forever:
+
+92
+00:06:32,348 --> 00:06:33,366
+the Snooze button.
+
+93
+00:06:33,416 --> 00:06:39,119
+You've probably heard the viral myth that snooze
+is 9 minutes because old gears "couldn't do 10."
+
+94
+00:06:39,169 --> 00:06:43,745
+In reality, the earliest snooze models
+actually gave you closer to 15 minutes—
+
+95
+00:06:43,795 --> 00:06:48,549
+until clockmakers realized 15 minutes let
+people sink right back into deep sleep.
+
+96
+00:06:48,599 --> 00:06:52,642
+Compressing it to roughly 9 minutes
+kept you hovering in light sleep,
+
+97
+00:06:52,692 --> 00:06:57,980
+worked cleanly with single-digit mechanics,
+and stuck around so firmly that decades later,
+
+98
+00:06:58,030 --> 00:07:00,827
+smartphone makers simply
+copied it as tradition.
+
+99
+00:07:00,921 --> 00:07:04,906
+Today, the bedside clock has mostly
+vanished into our smartphones.
+
+100
+00:07:04,956 --> 00:07:07,596
+Yet look at the latest
+wave of wake-up tech:
+
+101
+00:07:07,646 --> 00:07:11,326
+sleep-tracking rings that wait
+for your lightest sleep cycle,
+
+102
+00:07:11,376 --> 00:07:18,112
+and smart sunrise lamps that gradually fill your bedroom
+with warm golden light thirty minutes before you wake.
+
+103
+00:07:18,162 --> 00:07:20,313
+Think about that irony for a second.
+
+104
+00:07:20,363 --> 00:07:27,100
+We spent two thousand years inventing water whistles,
+burning candles, bamboo poles, and shrieking metal bells—
+
+105
+00:07:27,150 --> 00:07:30,035
+all to escape the
+unpredictability of the sun...
+
+106
+00:07:30,085 --> 00:07:34,804
+Only to use our most advanced technology
+to simulate a sunrise all over again.
+
+107
+00:07:34,854 --> 00:07:39,878
+Because the evolution of the alarm clock
+isn't really a story about gears or bells.
+
+108
+00:07:39,928 --> 00:07:45,442
+It's the story of how humanity went from living
+by nature's rhythm—to living by the minute.
+
+109
+00:07:45,492 --> 00:07:48,866
+So tomorrow morning, when you
+slam that snooze button...
+
+110
+00:07:48,916 --> 00:07:52,473
+at least be grateful nobody's
+shooting peas at your window.
+
+111
+00:07:52,523 --> 00:07:57,487
+If you enjoyed seeing how one everyday
+object evolved across millennia, subscribe—
+
+112
+00:07:57,537 --> 00:08:03,234
+next time, we're uncovering how humans kept ice
+frozen in the middle of a 40°C (104°F) desert,
+
+113
+00:08:03,284 --> 00:08:05,863
+thousands of years
+before the refrigerator.
+

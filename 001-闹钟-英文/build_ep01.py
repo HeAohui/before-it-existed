@@ -8,12 +8,14 @@ EP01 Automated Video Assembly Pipeline (Python + FFmpeg)
 """
 
 import os
+import re
+import sys
 import json
 import subprocess
 import tempfile
 import shutil
 
-BASE = "/Users/hectorhe/万物进化/闹钟-英文"
+BASE = "/Users/hectorhe/万物进化/001-闹钟-英文"
 IMG_DIR = os.path.join(BASE, "素材-水粉图")
 VID_DIR = os.path.join(BASE, "素材-动态视频")
 AUD_DIR = os.path.join(BASE, "素材-配音")
@@ -40,9 +42,21 @@ def get_duration(path):
     return float(json.loads(out)["format"]["duration"])
 
 
+def extract_frame(vid_name, time_sec, out_jpg):
+    """Extract a crisp high-res frame from a dynamic video clip for seamless tail-frame Ken Burns."""
+    vid_path = os.path.join(VID_DIR, vid_name)
+    run([
+        "ffmpeg", "-y", "-v", "error",
+        "-ss", f"{time_sec:.3f}", "-i", vid_path,
+        "-frames:v", "1", "-q:v", "2",
+        out_jpg
+    ])
+    return out_jpg
+
+
 def make_ken_burns(img_name, duration, out_path, mode="zoom_in", base_scale=1.0):
     """Render a smooth 1080p 24fps Ken Burns clip from a static gouache image (silent audio track)."""
-    img_path = os.path.join(IMG_DIR, img_name)
+    img_path = img_name if os.path.isabs(img_name) else os.path.join(IMG_DIR, img_name)
     frames = max(1, int(round(duration * FPS)))
     # Pre-scale to 2x for jitter-free subpixel zoompan
     pre_w, pre_h = 3840, 2160
@@ -92,6 +106,7 @@ def make_ken_burns(img_name, duration, out_path, mode="zoom_in", base_scale=1.0)
         "-vf", vf,
         "-t", f"{duration:.3f}",
         "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         out_path
     ])
@@ -114,6 +129,7 @@ def make_video_clip(vid_name, out_path, start=0.0, end=None, sfx_vol=0.22, fade_
         "-ss", f"{start:.3f}", "-t", f"{dur:.3f}", "-i", vid_path,
         "-vf", vf, "-af", af,
         "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         out_path
     ]
@@ -144,6 +160,7 @@ def concat_clips(clip_paths, out_path, fade_in=0.25, fade_out=0.25):
             "-i", raw_out,
             "-vf", ",".join(vf_parts),
             "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
             "-c:a", "copy",
             out_path
         ])
@@ -157,13 +174,13 @@ def mix_voiceover(visual_sfx_mp4, voice_mp3, out_path, voice_delay_ms=0):
     """Mix crisp narrator voiceover on top of visual+SFX track cleanly."""
     v_dur = get_duration(visual_sfx_mp4)
     if voice_delay_ms > 0:
-        vo_filter = f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={voice_delay_ms}|{voice_delay_ms},volume=1.10[vo]"
+        vo_filter = f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={voice_delay_ms}|{voice_delay_ms},apad,volume=1.10[vo]"
     else:
-        vo_filter = "[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=1.10[vo]"
+        vo_filter = "[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,volume=1.10[vo]"
     fc = (
-        f"[0:a]aresample=48000,aformat=channel_layouts=stereo[sfx];"
+        f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad[sfx];"
         f"{vo_filter};"
-        f"[vo][sfx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]"
+        f"[vo][sfx]amix=inputs=2:duration=shortest:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]"
     )
     run([
         "ffmpeg", "-y", "-v", "error",
@@ -175,6 +192,37 @@ def mix_voiceover(visual_sfx_mp4, voice_mp3, out_path, voice_delay_ms=0):
         "-c:v", "copy",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         out_path
+    ])
+
+
+def normalize_loudness(in_mp4, out_mp4, target_i=-14.0, target_tp=-1.0, target_lra=7.0):
+    """Two-pass EBU R128 loudness normalization to YouTube standard (-14 LUFS / -1.0 dBTP)."""
+    print(f"==> Running 2-pass loudness normalization (target {target_i} LUFS, TP {target_tp} dBTP)...")
+    p1 = subprocess.run([
+        "ffmpeg", "-hide_banner", "-i", in_mp4,
+        "-af", f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}:print_format=json",
+        "-f", "null", "-"
+    ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)
+    if not m:
+        raise RuntimeError("Failed to parse loudnorm stats:\n" + p1.stderr[-1000:])
+    stats = json.loads(m.group(0))
+    print(f"  Measured input loudness: I={stats['input_i']} LUFS, TP={stats['input_tp']} dBTP, LRA={stats['input_lra']} LU")
+    ln_filter = (
+        f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}:linear=true:"
+        f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
+        f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
+        f"offset={stats['target_offset']}"
+    )
+    run([
+        "ffmpeg", "-y", "-v", "error",
+        "-i", in_mp4,
+        "-c:v", "copy",
+        "-af", ln_filter,
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-avoid_negative_ts", "make_zero",
+        "-movflags", "+faststart",
+        out_mp4
     ])
 
 
@@ -209,19 +257,19 @@ def build_long_form():
     act0_total = durs["00_Hook"] + PRE_ROLL
     act_starts["00_Hook"] = cursor + PRE_ROLL
     c0 = []
-    # S01 FIXED: 0.0-1.1 (ringing at full 0.70 vol) -> hard cut to 3.0-7.1 (hand slams & black, audio muted at 4.5s=1.5s into clip2)
+    # S01 FIXED: 0.0-1.1 (ringing) -> 3.0-6.45 (hand slams phone off, cut cleanly before 6.625s fade-to-black)
     p = os.path.join(WORK_DIR, "a0_01a.mp4")
     make_video_clip("S01_SmartphoneHook.mp4", p, start=0.0, end=1.1, sfx_vol=0.72)
     c0.append(p)
     p = os.path.join(WORK_DIR, "a0_01b.mp4")
-    make_video_clip("S01_SmartphoneHook.mp4", p, start=3.0, end=7.1, sfx_vol=0.35, fade_out_audio_at=1.5)
+    make_video_clip("S01_SmartphoneHook.mp4", p, start=3.0, end=6.45, sfx_vol=0.35, fade_out_audio_at=1.5)
     c0.append(p)
-    # Remaining time after 5.2s:
+    # Cut directly to waking city skyline instead of repeating static phone image
     p = os.path.join(WORK_DIR, "a0_02.mp4")
-    make_ken_burns("S01_SmartphoneHook.jpg", 4.3, p, "zoom_in")
+    make_ken_burns("S02_CitySkyline.jpg", 5.45, p, "zoom_out")
     c0.append(p)
     p = os.path.join(WORK_DIR, "a0_03.mp4")
-    make_ken_burns("S02_CitySkyline.jpg", 5.7, p, "zoom_out")
+    make_ken_burns("S02_CitySkyline.jpg", 5.2, p, "pan_right")
     c0.append(p)
     p = os.path.join(WORK_DIR, "a0_04.mp4")
     make_ken_burns("S03_GiantClockMist.jpg", 7.6, p, "zoom_in")
@@ -236,7 +284,7 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a0_07.mp4")
     make_video_clip("S15_KnockerUpper.mp4", p, start=1.5, end=7.1, sfx_vol=0.18)
     c0.append(p)
-    rem = act0_total - (1.1 + 4.1 + 4.3 + 5.7 + 7.6 + 3.8 + 2.0 + 5.6)
+    rem = act0_total - (1.1 + 3.45 + 5.45 + 5.2 + 7.6 + 3.8 + 2.0 + 5.6)
     p = os.path.join(WORK_DIR, "a0_08.mp4")
     make_ken_burns("S03_GiantClockMist.jpg", rem, p, "zoom_out")
     c0.append(p)
@@ -255,8 +303,9 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a1_01.mp4")
     make_video_clip("S05_RoosterDawn.mp4", p, start=0.0, end=8.0, sfx_vol=0.26)
     c1.append(p)
+    s05_tail = extract_frame("S05_RoosterDawn.mp4", 7.90, os.path.join(WORK_DIR, "s05_tail.jpg"))
     p = os.path.join(WORK_DIR, "a1_02.mp4")
-    make_ken_burns("S05_RoosterDawn.jpg", 10.0, p, "pan_right")
+    make_ken_burns(s05_tail, 10.0, p, "pan_right")
     c1.append(p)
     p = os.path.join(WORK_DIR, "a1_03.mp4")
     make_ken_burns("S06_WaterGourd.jpg", 9.0, p, "zoom_in")
@@ -294,8 +343,9 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a2_04.mp4")
     make_video_clip("S09_PlatoCutaway.mp4", p, start=0.0, end=8.0, sfx_vol=0.24)
     c2.append(p)
+    s09_tail = extract_frame("S09_PlatoCutaway.mp4", 7.90, os.path.join(WORK_DIR, "s09_tail.jpg"))
     p = os.path.join(WORK_DIR, "a2_05.mp4")
-    make_ken_burns("S09_PlatoCutaway.jpg", 6.0, p, "zoom_out")
+    make_ken_burns(s09_tail, 6.0, p, "zoom_out")
     c2.append(p)
     # S10 FIXED: base_scale=1.04 cleanly crops off the thin cream border!
     p = os.path.join(WORK_DIR, "a2_06.mp4")
@@ -360,14 +410,16 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a4_02.mp4")
     make_ken_burns("S14_VictorianFactory.jpg", 12.0, p, "pan_right")
     c4.append(p)
+    # Shifted S15 animation to 39.5-47.5s inside Act4 (~4:43.2-4:51.2) so "Tap. Tap. Tap." lands on the window-tapping close-up!
     p = os.path.join(WORK_DIR, "a4_03.mp4")
-    make_ken_burns("S15_KnockerUpper.jpg", 12.0, p, "pan_up")
+    make_ken_burns("S15_KnockerUpper.jpg", 15.5, p, "pan_up")
     c4.append(p)
     p = os.path.join(WORK_DIR, "a4_04.mp4")
     make_video_clip("S15_KnockerUpper.mp4", p, start=0.0, end=8.0, sfx_vol=0.20)
     c4.append(p)
+    s15_tail = extract_frame("S15_KnockerUpper.mp4", 7.90, os.path.join(WORK_DIR, "s15_tail.jpg"))
     p = os.path.join(WORK_DIR, "a4_05.mp4")
-    make_ken_burns("S15_KnockerUpper.jpg", 10.0, p, "zoom_in_right")
+    make_ken_burns(s15_tail, 6.5, p, "zoom_out")
     c4.append(p)
     p = os.path.join(WORK_DIR, "a4_06.mp4")
     make_ken_burns("S16_KnockerUpperHome.jpg", 13.0, p, "pan_left")
@@ -396,8 +448,9 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a5_03.mp4")
     make_video_clip("S18_MechanicalGears.mp4", p, start=0.0, end=8.0, sfx_vol=0.22)
     c5.append(p)
+    s18_tail = extract_frame("S18_MechanicalGears.mp4", 7.90, os.path.join(WORK_DIR, "s18_tail.jpg"))
     p = os.path.join(WORK_DIR, "a5_04.mp4")
-    make_ken_burns("S18_MechanicalGears.jpg", 7.0, p, "zoom_out")
+    make_ken_burns(s18_tail, 7.0, p, "zoom_out")
     c5.append(p)
     p = os.path.join(WORK_DIR, "a5_05.mp4")
     make_video_clip("S19_TwinBellClock.mp4", p, start=0.0, end=8.0, sfx_vol=0.20)
@@ -408,11 +461,12 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a5_07.mp4")
     make_video_clip("S21_Snooze1956.mp4", p, start=0.0, end=8.0, sfx_vol=0.26)
     c5.append(p)
+    s21_tail = extract_frame("S21_Snooze1956.mp4", 7.90, os.path.join(WORK_DIR, "s21_tail.jpg"))
     p = os.path.join(WORK_DIR, "a5_08.mp4")
-    make_ken_burns("S21_Snooze1956.jpg", 13.0, p, "zoom_in_left")
+    make_ken_burns(s21_tail, 13.0, p, "zoom_in_left")
     c5.append(p)
     p = os.path.join(WORK_DIR, "a5_09.mp4")
-    make_ken_burns("S21_Snooze1956.jpg", d5 - 84.0, p, "zoom_out")
+    make_ken_burns(s21_tail, d5 - 84.0, p, "zoom_out")
     c5.append(p)
     v5 = os.path.join(WORK_DIR, "act5_vis.mp4")
     concat_clips(c5, v5, fade_in=0.25, fade_out=0.25)
@@ -432,8 +486,9 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a6_02.mp4")
     make_video_clip("S22_SunriseLamp.mp4", p, start=0.0, end=8.0, sfx_vol=0.25)
     c6.append(p)
+    s22_tail = extract_frame("S22_SunriseLamp.mp4", 7.90, os.path.join(WORK_DIR, "s22_tail.jpg"))
     p = os.path.join(WORK_DIR, "a6_03.mp4")
-    make_ken_burns("S22_SunriseLamp.jpg", 9.0, p, "zoom_out")
+    make_ken_burns(s22_tail, 9.0, p, "zoom_out")
     c6.append(p)
     p = os.path.join(WORK_DIR, "a6_04.mp4")
     make_ken_burns("S23_EvolutionPanorama.jpg", 13.0, p, "pan_right")
@@ -441,18 +496,21 @@ def build_long_form():
     p = os.path.join(WORK_DIR, "a6_05.mp4")
     make_ken_burns("S23_EvolutionPanorama.jpg", 13.0, p, "zoom_out")
     c6.append(p)
+    # Add +4.0s gentle breathing room at the end for YouTube End Screen cards
+    END_PAD = 4.0
     p = os.path.join(WORK_DIR, "a6_06.mp4")
-    make_ken_burns("S24_PersianIceTeaser.jpg", d6 - 50.5, p, "zoom_in")
+    make_ken_burns("S24_PersianIceTeaser.jpg", d6 - 50.5 + END_PAD, p, "zoom_in")
     c6.append(p)
     v6 = os.path.join(WORK_DIR, "act6_vis.mp4")
-    concat_clips(c6, v6, fade_in=0.25, fade_out=0.60)
+    concat_clips(c6, v6, fade_in=0.25, fade_out=1.50)
     o6 = os.path.join(WORK_DIR, "act6_final.mp4")
     mix_voiceover(v6, act_audios[6][1], o6)
     act_outputs.append(o6)
     cursor += get_duration(o6)
     print("  Done 06_Act6")
 
-    # --- FINAL CONCAT ---
+    # --- FINAL CONCAT + 2-PASS LOUDNESS NORMALIZATION (-14 LUFS) ---
+    raw_final_mp4 = os.path.join(WORK_DIR, "EP01_raw_concat.mp4")
     final_mp4 = os.path.join(OUT_DIR, "EP01_AlarmClock_EN_1080p.mp4")
     list_file = os.path.join(WORK_DIR, "all_acts.txt")
     with open(list_file, "w") as f:
@@ -461,9 +519,10 @@ def build_long_form():
     run([
         "ffmpeg", "-y", "-v", "error",
         "-f", "concat", "-safe", "0", "-i", list_file,
-        "-c", "copy", "-movflags", "+faststart",
-        final_mp4
+        "-c", "copy",
+        raw_final_mp4
     ])
+    normalize_loudness(raw_final_mp4, final_mp4, target_i=-14.0, target_tp=-1.0, target_lra=7.0)
     print("==> Long-Form DONE:", final_mp4, f"({get_duration(final_mp4):.2f}s)")
     return act_starts, durs
 
@@ -688,10 +747,29 @@ def build_srt(act_starts, durs):
             "So tomorrow morning, when you slam that snooze button...",
             "at least be grateful nobody's shooting peas at your window.",
             "If you enjoyed seeing how one everyday object evolved across millennia, subscribe—",
-            "next time, we're uncovering how humans kept ice frozen in the middle of a 40-degree desert,",
+            "next time, we're uncovering how humans kept ice frozen in the middle of a 40°C (104°F) desert,",
             "thousands of years before the refrigerator.",
         ],
     }
+
+    def wrap_subtitle(text, max_chars=42):
+        """Wrap long subtitle lines cleanly into balanced 2-line captions (<=42 chars/line)."""
+        if len(text) <= max_chars:
+            return text
+        words = text.split(" ")
+        best_split = None
+        best_score = 10**9
+        for i in range(1, len(words)):
+            l1 = " ".join(words[:i])
+            l2 = " ".join(words[i:])
+            overflow = max(0, len(l1) - max_chars) + max(0, len(l2) - max_chars)
+            balance = abs(len(l1) - len(l2))
+            punct_bonus = -8 if l1[-1] in ",;—:.!?" else 0
+            score = overflow * 20 + balance + punct_bonus
+            if score < best_score:
+                best_score = score
+                best_split = (l1, l2)
+        return f"{best_split[0]}\n{best_split[1]}" if best_split else text
 
     srt_path = os.path.join(OUT_DIR, "EP01_AlarmClock_EN.srt")
     idx = 1
@@ -703,7 +781,8 @@ def build_srt(act_starts, durs):
             cur = start_t
             for line in lines:
                 seg_d = act_d * (len(line) / total_chars)
-                f.write(f"{idx}\n{fmt_srt_time(cur)} --> {fmt_srt_time(cur + seg_d - 0.05)}\n{line}\n\n")
+                wrapped = wrap_subtitle(line, max_chars=42)
+                f.write(f"{idx}\n{fmt_srt_time(cur)} --> {fmt_srt_time(cur + seg_d - 0.05)}\n{wrapped}\n\n")
                 cur += seg_d
                 idx += 1
     print("==> SRT DONE:", srt_path)
@@ -712,7 +791,8 @@ def build_srt(act_starts, durs):
 if __name__ == "__main__":
     act_starts, durs = build_long_form()
     build_srt(act_starts, durs)
-    build_shorts()
+    if "--all" in sys.argv:
+        build_shorts()
     # Clean up temporary intermediate chunks
     shutil.rmtree(WORK_DIR, ignore_errors=True)
     print("ALL DONE! Outputs in:", OUT_DIR)
