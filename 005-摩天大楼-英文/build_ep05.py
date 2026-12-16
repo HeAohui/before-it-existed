@@ -243,21 +243,25 @@ def build_long_form():
     o4 = os.path.join(WORK_DIR, "act4_final.mp4"); mix_voiceover(v4, act_audios[4][1], o4)
     act_outputs.append(o4); cursor += get_duration(o4); print("  Done 04_Act4")
 
-    # --- ACT 05: VERTICAL CITIES (30.00s + 0.7s = 30.70s) ---
+    # --- ACT 05: ELEVATOR CABLE LIMIT (500M->1KM) & VERTICAL CITIES (86.64s + 0.7s = 87.34s) ---
     act_starts["05_Act5"] = cursor; d5 = durs["05_Act5"] + 0.7
     c5 = []
-    p = os.path.join(WORK_DIR, "a5_01.mp4"); make_ken_burns("S15_VerticalGreenCity.jpg", 15.0, p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_02.mp4"); make_ken_burns("S16_HousingPanorama.jpg", d5 - 15.0, p, "pan_right"); c5.append(p)
+    p = os.path.join(WORK_DIR, "a5_01.mp4"); make_ken_burns("S22_HighSpeedElevator.jpg", 16.0, p, "zoom_in"); c5.append(p)
+    p = os.path.join(WORK_DIR, "a5_02.mp4"); make_ken_burns("S14_BurjKhalifaClouds.jpg", 15.0, p, "zoom_in"); c5.append(p)
+    p = os.path.join(WORK_DIR, "a5_03.mp4"); make_ken_burns("S22_HighSpeedElevator.jpg", 15.0, p, "zoom_out"); c5.append(p)
+    p = os.path.join(WORK_DIR, "a5_04.mp4"); make_ken_burns("S15_VerticalGreenCity.jpg", 18.0, p, "zoom_in"); c5.append(p)
+    p = os.path.join(WORK_DIR, "a5_05.mp4"); make_ken_burns("S16_HousingPanorama.jpg", d5 - 64.0, p, "pan_right"); c5.append(p)
     v5 = os.path.join(WORK_DIR, "act5_vis.mp4"); concat_clips(c5, v5, 0.25, 0.25)
     o5 = os.path.join(WORK_DIR, "act5_final.mp4"); mix_voiceover(v5, act_audios[5][1], o5)
     act_outputs.append(o5); cursor += get_duration(o5); print("  Done 05_Act5")
 
-    # --- ACT 06: LOOKING UP + EP06 EYEGLASSES TEASER (35.52s + 2.5s outro hold = 38.02s) ---
+    # --- ACT 06: LOOKING UP + EP06 EYEGLASSES TEASER (59.44s + 2.5s outro hold = 61.94s) ---
     act_starts["06_Act6"] = cursor; d6 = durs["06_Act6"] + 2.5
     c6 = []
-    p = os.path.join(WORK_DIR, "a6_01.mp4"); make_video_clip("S17_PenthouseSunsetView.mp4", p, 0.0, 7.8, 0.22); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_02.mp4"); make_ken_burns("S17_PenthouseSunsetView.jpg", 10.0, p, "zoom_out"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_03.mp4"); make_ken_burns("S18_EP06GlassesTeaser.jpg", d6 - 17.8, p, "zoom_in"); c6.append(p)
+    p = os.path.join(WORK_DIR, "a6_01.mp4"); make_ken_burns("S16_HousingPanorama.jpg", 14.0, p, "pan_left"); c6.append(p)
+    p = os.path.join(WORK_DIR, "a6_02.mp4"); make_video_clip("S17_PenthouseSunsetView.mp4", p, 0.0, 7.8, 0.22); c6.append(p)
+    p = os.path.join(WORK_DIR, "a6_03.mp4"); make_ken_burns("S17_PenthouseSunsetView.jpg", 16.0, p, "zoom_out"); c6.append(p)
+    p = os.path.join(WORK_DIR, "a6_04.mp4"); make_ken_burns("S18_EP06GlassesTeaser.jpg", d6 - 37.8, p, "zoom_in"); c6.append(p)
     v6 = os.path.join(WORK_DIR, "act6_vis.mp4"); concat_clips(c6, v6, 0.25, 0.65)
     o6 = os.path.join(WORK_DIR, "act6_final.mp4"); mix_voiceover(v6, act_audios[6][1], o6)
     act_outputs.append(o6); cursor += get_duration(o6); print("  Done 06_Act6")
@@ -494,13 +498,25 @@ def build_srt(act_starts, durs):
             "stabilized by a stepped Y-shaped buttressed core that confuses swirling winds, and served by double-deck elevators rocketing upward at ten meters every second.",
         ],
         "05_Act5": [
-            "Skyscrapers didn't just change skylines—they rewired how humanity shares the planet.",
-            "By stacking millions of homes, offices, and laboratories vertically onto tiny footprints of land,",
-            "high-rise engineering allowed modern megacities to flourish without paving over every forest and farm around them.",
+            "Yet even in the twenty-first century, gravity had one last sneaky trap waiting for us—inside the elevator shaft itself.",
+            "Traditional braided steel elevator cables are tremendously strong, but they are also brutally heavy.",
+            "Once a single elevator shaft stretches past roughly 500 meters—about sixteen hundred feet—",
+            "a steel cable becomes so massive that it spends almost all of its strength just holding up its own dead weight.",
+            "That's why passengers in megatall towers have long been forced to step out halfway up at a mid-air \"sky lobby\" and transfer to a second elevator.",
+            "To shatter even that barrier, modern engineers replaced round steel ropes with flat ribbons of ultra-light carbon fiber—",
+            "up to eighty to ninety percent lighter than steel, doubling a single continuous elevator ride to a full kilometer while cutting the sway caused by fierce high-altitude storms.",
+            "And that relentless vertical engineering didn't just reshape city skylines—it rewired how humanity shares the planet.",
+            "By stacking millions of homes, offices, sky gardens, and transit hubs vertically onto tiny footprints of land,",
+            "high-rise cities allowed modern civilization to flourish without paving over every forest and farm around them.",
             "All because two completely separate problems—how to carry crushing weight, and how to lift humans without falling—",
             "found their answers within twenty-four months of each other in the 1850s.",
         ],
         "06_Act6": [
+            "Think about how far we've climbed.",
+            "For thousands of years, human shelter meant huddling inside stone caves, stacking sun-dried mud bricks,",
+            "and accepting that six stories of stairs was the natural limit of the world.",
+            "Today, entire vertical neighborhoods float half a mile above the ground—",
+            "held up by slender steel bones, steadied by hundred-ton pendulums, and linked to the earth by carbon-fiber ribbons.",
             "So the next time you step into an elevator, press floor forty, and feel that effortless silent glide upward...",
             "remember it took five thousand years of crushing brick walls, a roaring steel furnace, and a brave inventor cutting his own rope just to let us live in the sky.",
             "If you love tracing the hidden evolution of everyday things, subscribe—",
@@ -528,6 +544,7 @@ if __name__ == "__main__":
     act_starts, durs = build_long_form()
     print("ACT_STARTS_JSON:", json.dumps({k: round(v, 2) for k, v in act_starts.items()}))
     build_srt(act_starts, durs)
-    build_shorts_with_subs()
+    if not os.path.exists(os.path.join(OUT_DIR, "EP05_Shorts_EN_1080x1920_SUB.mp4")):
+        build_shorts_with_subs()
     shutil.rmtree(WORK_DIR, ignore_errors=True)
     print("ALL EP05 DONE! Outputs in:", OUT_DIR)

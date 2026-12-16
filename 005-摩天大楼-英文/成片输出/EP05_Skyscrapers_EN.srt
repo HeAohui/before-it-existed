@@ -187,42 +187,90 @@ That evolution reached its breathtaking peak in 2010 with Dubai's Burj Khalifa�
 stabilized by a stepped Y-shaped buttressed core that confuses swirling winds, and served by double-deck elevators rocketing upward at ten meters every second.
 
 48
-00:05:53,876 --> 00:05:59,055
-Skyscrapers didn't just change skylines—they rewired how humanity shares the planet.
+00:05:53,876 --> 00:06:01,270
+Yet even in the twenty-first century, gravity had one last sneaky trap waiting for us—inside the elevator shaft itself.
 
 49
-00:05:59,105 --> 00:06:05,092
-By stacking millions of homes, offices, and laboratories vertically onto tiny footprints of land,
+00:06:01,320 --> 00:06:07,526
+Traditional braided steel elevator cables are tremendously strong, but they are also brutally heavy.
 
 50
-00:06:05,142 --> 00:06:12,187
-high-rise engineering allowed modern megacities to flourish without paving over every forest and farm around them.
+00:06:07,576 --> 00:06:13,156
+Once a single elevator shaft stretches past roughly 500 meters—about sixteen hundred feet—
 
 51
-00:06:12,237 --> 00:06:19,283
-All because two completely separate problems—how to carry crushing weight, and how to lift humans without falling—
+00:06:13,206 --> 00:06:20,100
+a steel cable becomes so massive that it spends almost all of its strength just holding up its own dead weight.
 
 52
-00:06:19,333 --> 00:06:23,826
-found their answers within twenty-four months of each other in the 1850s.
+00:06:20,150 --> 00:06:29,170
+That's why passengers in megatall towers have long been forced to step out halfway up at a mid-air "sky lobby" and transfer to a second elevator.
 
 53
-00:06:24,626 --> 00:06:31,504
-So the next time you step into an elevator, press floor forty, and feel that effortless silent glide upward...
+00:06:29,220 --> 00:06:36,677
+To shatter even that barrier, modern engineers replaced round steel ropes with flat ribbons of ultra-light carbon fiber—
 
 54
-00:06:31,554 --> 00:06:41,581
-remember it took five thousand years of crushing brick walls, a roaring steel furnace, and a brave inventor cutting his own rope just to let us live in the sky.
+00:06:36,727 --> 00:06:47,624
+up to eighty to ninety percent lighter than steel, doubling a single continuous elevator ride to a full kilometer while cutting the sway caused by fierce high-altitude storms.
 
 55
-00:06:41,631 --> 00:06:46,052
-If you love tracing the hidden evolution of everyday things, subscribe—
+00:06:47,674 --> 00:06:54,944
+And that relentless vertical engineering didn't just reshape city skylines—it rewired how humanity shares the planet.
 
 56
-00:06:46,102 --> 00:06:54,617
-next time, we're looking right in front of our eyes, to uncover how billions of blurry-eyed humans survived before eyeglasses existed...
+00:06:54,994 --> 00:07:01,825
+By stacking millions of homes, offices, sky gardens, and transit hubs vertically onto tiny footprints of land,
 
 57
-00:06:54,667 --> 00:07:00,096
+00:07:01,875 --> 00:07:08,768
+high-rise cities allowed modern civilization to flourish without paving over every forest and farm around them.
+
+58
+00:07:08,818 --> 00:07:15,900
+All because two completely separate problems—how to carry crushing weight, and how to lift humans without falling—
+
+59
+00:07:15,950 --> 00:07:20,466
+found their answers within twenty-four months of each other in the 1850s.
+
+60
+00:07:21,251 --> 00:07:23,298
+Think about how far we've climbed.
+
+61
+00:07:23,348 --> 00:07:29,649
+For thousands of years, human shelter meant huddling inside stone caves, stacking sun-dried mud bricks,
+
+62
+00:07:29,699 --> 00:07:34,335
+and accepting that six stories of stairs was the natural limit of the world.
+
+63
+00:07:34,385 --> 00:07:38,774
+Today, entire vertical neighborhoods float half a mile above the ground—
+
+64
+00:07:38,824 --> 00:07:45,865
+held up by slender steel bones, steadied by hundred-ton pendulums, and linked to the earth by carbon-fiber ribbons.
+
+65
+00:07:45,915 --> 00:07:52,648
+So the next time you step into an elevator, press floor forty, and feel that effortless silent glide upward...
+
+66
+00:07:52,698 --> 00:08:02,513
+remember it took five thousand years of crushing brick walls, a roaring steel furnace, and a brave inventor cutting his own rope just to let us live in the sky.
+
+67
+00:08:02,563 --> 00:08:06,891
+If you love tracing the hidden evolution of everyday things, subscribe—
+
+68
+00:08:06,941 --> 00:08:15,277
+next time, we're looking right in front of our eyes, to uncover how billions of blurry-eyed humans survived before eyeglasses existed...
+
+69
+00:08:15,327 --> 00:08:20,641
 from medieval crystal "reading stones" to Benjamin Franklin slicing two lenses in half.
 
