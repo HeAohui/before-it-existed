@@ -34,8 +34,9 @@
 - **EP01《闹钟进化史》**（✅ 英文版已上线｜✅ 中文版全平台已完工）
   - 英文：[脚本与发布物料](docs/episodes/EP01-闹钟进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP01-闹钟进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep01.py](001-闹钟-英文/build_ep01.py) · [EN SRT](001-闹钟-英文/成片输出/EP01_AlarmClock_EN.srt)
   - 中文：[中文升级脚本与发布包](docs/episodes/EP01-闹钟进化史/03-中文版升级脚本与全平台发布包.md) · [build_ep01_zh.py](中文版/001-闹钟-中文/build_ep01_zh.py) · [build_ep01_zh_long_framed.py](中文版/001-闹钟-中文/build_ep01_zh_long_framed.py) · [make_ep01_zh_covers.swift](中文版/001-闹钟-中文/make_ep01_zh_covers.swift) · [ZH SRT](中文版/001-闹钟-中文/成片输出/EP01_AlarmClock_ZH.srt)
-- **EP02《制冷与冰箱进化史》**（✅ 英文版已上线｜中文版待补配音）
-  - [脚本与发布物料](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP02-制冷与冰箱进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep02.py](002-冰箱-英文/build_ep02.py) · [SRT](002-冰箱-英文/成片输出/EP02_BeforeRefrigerators_EN.srt)
+- **EP02《制冷与冰箱进化史》**（✅ 英文版已上线｜✅ 中文版全平台已完工）
+  - 英文：[脚本与发布物料](docs/episodes/EP02-制冷与冰箱进化史/01-脚本与发布物料.md) · [分镜与质检](docs/episodes/EP02-制冷与冰箱进化史/02-24镜分镜表与剪辑修正备忘.md) · [build_ep02.py](002-冰箱-英文/build_ep02.py) · [EN SRT](002-冰箱-英文/成片输出/EP02_BeforeRefrigerators_EN.srt)
+  - 中文：[中文升级脚本与发布包](docs/episodes/EP02-制冷与冰箱进化史/03-中文版升级脚本与全平台发布包.md) · [build_ep02_zh.py](中文版/002-冰箱-中文/build_ep02_zh.py) · [build_ep02_zh_long_framed.py](中文版/002-冰箱-中文/build_ep02_zh_long_framed.py) · [make_ep02_zh_covers.swift](中文版/002-冰箱-中文/make_ep02_zh_covers.swift) · [ZH SRT](中文版/002-冰箱-中文/成片输出/EP02_BeforeRefrigerators_ZH.srt)
 - **EP03《镜子进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
   - [脚本与发布物料](docs/episodes/EP03-镜子进化史/01-脚本与发布物料.md) · [分镜与动态清单](docs/episodes/EP03-镜子进化史/02-22镜分镜表与动态视频清单.md) · [build_ep03.py](003-镜子-英文/build_ep03.py) · [SRT](003-镜子-英文/成片输出/EP03_BeforeMirrors_EN.srt)
 - **EP04《锁与钥匙进化史》**（✅ 英文版已完工待排期｜中文版待补配音）
