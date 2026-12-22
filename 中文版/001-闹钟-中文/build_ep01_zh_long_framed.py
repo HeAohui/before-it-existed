@@ -56,7 +56,7 @@ let deepStroke = NSColor(calibratedRed: 0.03, green: 0.05, blue: 0.10, alpha: 1.
 let pureWhite = NSColor(calibratedRed: 0.99, green: 0.98, blue: 0.95, alpha: 1.0)
 let warmGold = NSColor(calibratedRed: 0.99, green: 0.78, blue: 0.28, alpha: 1.0)
 
-// 1. Header PNG (1080x260)
+// 1. Clean Editorial Header PNG (1080x260, no badge pill — pure bold gold title + thin accent rule)
 do {
     let W = 1080, H = 260
     let rep = makeRep(W, H)
@@ -65,32 +65,19 @@ do {
     NSColor.clear.set()
     NSRect(x: 0, y: 0, width: W, height: H).fill()
 
-    let pillW: CGFloat = 330, pillH: CGFloat = 52
-    let pillRect = NSRect(x: (CGFloat(W) - pillW)/2, y: 192, width: pillW, height: pillH)
-    NSColor(calibratedRed: 0.95, green: 0.70, blue: 0.22, alpha: 0.96).setFill()
-    NSBezierPath(roundedRect: pillRect, xRadius: 10, yRadius: 10).fill()
-
-    let bFont = NSFont(name: "PingFangSC-Semibold", size: 30) ?? NSFont.boldSystemFont(ofSize: 30)
-    let bPara = NSMutableParagraphStyle(); bPara.alignment = .center
-    NSAttributedString(string: cfg.badge, attributes: [
-        .font: bFont, .paragraphStyle: bPara,
-        .foregroundColor: NSColor(calibratedRed: 0.05, green: 0.08, blue: 0.14, alpha: 1.0),
-        .kern: 2.5
-    ]).draw(in: NSRect(x: 0, y: 196, width: W, height: 44))
-
-    let tFont = NSFont(name: "PingFangSC-Semibold", size: 78) ?? NSFont.boldSystemFont(ofSize: 78)
+    let tFont = NSFont(name: "PingFangSC-Semibold", size: 86) ?? NSFont.boldSystemFont(ofSize: 86)
     let tPara = NSMutableParagraphStyle(); tPara.alignment = .center
-    let tRect = NSRect(x: 20, y: 68, width: W - 40, height: 108)
+    let tRect = NSRect(x: 20, y: 92, width: W - 40, height: 118)
     NSAttributedString(string: cfg.title, attributes: [
         .font: tFont, .paragraphStyle: tPara, .foregroundColor: deepStroke,
-        .strokeColor: deepStroke, .strokeWidth: 14.0, .shadow: shadow
+        .strokeColor: deepStroke, .strokeWidth: 15.0, .shadow: shadow
     ]).draw(in: tRect)
     NSAttributedString(string: cfg.title, attributes: [
         .font: tFont, .paragraphStyle: tPara, .foregroundColor: warmGold
     ]).draw(in: tRect)
 
     NSColor(calibratedRed: 0.96, green: 0.75, blue: 0.30, alpha: 0.65).setFill()
-    NSRect(x: 340, y: 36, width: 400, height: 3).fill()
+    NSRect(x: 340, y: 58, width: 400, height: 3).fill()
 
     NSGraphicsContext.restoreGraphicsState()
     try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: cfg.header_out))
