@@ -210,18 +210,22 @@ def main():
     subprocess.run(["swiftc", swift_path, "-o", bin_path], check=True)
     subprocess.run([bin_path, cfg_path], check=True)
 
+    # Quantize all subtitle boundaries to exact 24fps integer frame grid (ZERO cumulative drift!)
+    FPS = 24
     concat_txt = os.path.join(TMP_DIR, "sub_track.txt")
-    cur = 0.0
+    cur_f = 0
+    total_f = int(round((vid_dur + 1.0) * FPS))
     with open(concat_txt, "w", encoding="utf-8") as f:
         for i, (st, ed, _) in enumerate(entries):
-            if st > cur + 0.01:
-                f.write(f"file '{blank_png}'\nduration {st - cur:.4f}\n")
-                cur = st
-            dur = max(0.05, ed - cur)
-            f.write(f"file '{subs_cfg[i]['out']}'\nduration {dur:.4f}\n")
-            cur += dur
-        if vid_dur > cur:
-            f.write(f"file '{blank_png}'\nduration {vid_dur - cur + 1.0:.4f}\n")
+            st_f = max(cur_f, int(round(st * FPS)))
+            ed_f = max(st_f + 2, int(round(ed * FPS)))
+            if st_f > cur_f:
+                f.write(f"file '{blank_png}'\nduration {(st_f - cur_f) / FPS:.6f}\n")
+                cur_f = st_f
+            f.write(f"file '{subs_cfg[i]['out']}'\nduration {(ed_f - cur_f) / FPS:.6f}\n")
+            cur_f = ed_f
+        if total_f > cur_f:
+            f.write(f"file '{blank_png}'\nduration {(total_f - cur_f) / FPS:.6f}\n")
         f.write(f"file '{blank_png}'\n")
 
     fc = ";".join([
@@ -230,7 +234,8 @@ def main():
         "[vfg]scale=1080:608:flags=lanczos,pad=1080:614:0:3:color=#d9a648[fg]",
         "[bg][fg]overlay=0:497[c1]",
         "[c1][1:v]overlay=0:215:shortest=1[c2]",
-        "[c2][2:v]overlay=0:1140:shortest=1[vout]",
+        "[2:v]fps=24[subv]",
+        "[c2][subv]overlay=0:1140:shortest=1[vout]",
     ])
 
     subprocess.run([

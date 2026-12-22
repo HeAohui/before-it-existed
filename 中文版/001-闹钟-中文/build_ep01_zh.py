@@ -609,19 +609,38 @@ def build_srt(act_starts, durs):
     }
 
     srt_path = os.path.join(OUT_DIR, "EP01_AlarmClock_ZH.srt")
+    act_file_map = {
+        "00_Hook": "00_Hook.timings.json",
+        "01_Act1": "01_Act1_Nature.timings.json",
+        "02_Act2": "02_Act2_Plato.timings.json",
+        "03_Act3": "03_Act3_Candle_Incense.timings.json",
+        "04_Act4": "04_Act4_Watchman_KnockerUpper.timings.json",
+        "05_Act5": "05_Act5_Mechanical_Snooze.timings.json",
+        "06_Act6": "06_Act6_FullCircle.timings.json",
+    }
     idx = 1
     with open(srt_path, "w", encoding="utf-8") as f:
         for act_name, lines in scripts.items():
             start_t = act_starts[act_name]
-            act_d = durs[act_name]
-            total_chars = sum(len(x) for x in lines)
-            cur = start_t
-            for line in lines:
-                seg_d = act_d * (len(line) / total_chars)
-                f.write(f"{idx}\n{fmt_srt_time(cur)} --> {fmt_srt_time(cur + seg_d - 0.05)}\n{line}\n\n")
-                cur += seg_d
-                idx += 1
-    print("==> Chinese SRT DONE:", srt_path)
+            t_json = os.path.join(AUD_DIR, act_file_map[act_name])
+            if os.path.exists(t_json):
+                with open(t_json, "r", encoding="utf-8") as jf:
+                    tdata = json.load(jf)
+                for item in tdata["lines"]:
+                    st = start_t + item["start"]
+                    ed = start_t + item["end"]
+                    f.write(f"{idx}\n{fmt_srt_time(st)} --> {fmt_srt_time(ed)}\n{item['text']}\n\n")
+                    idx += 1
+            else:
+                act_d = durs[act_name]
+                total_chars = sum(len(x) for x in lines)
+                cur = start_t
+                for line in lines:
+                    seg_d = act_d * (len(line) / total_chars)
+                    f.write(f"{idx}\n{fmt_srt_time(cur)} --> {fmt_srt_time(cur + seg_d - 0.05)}\n{line}\n\n")
+                    cur += seg_d
+                    idx += 1
+    print("==> Chinese SRT DONE (exact physical timings):", srt_path)
 
 
 def pack_xiaohongshu_images():

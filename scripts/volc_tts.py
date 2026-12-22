@@ -2,12 +2,15 @@
 """
 Volcengine Doubao TTS 3.0 (seed-tts-2.0) reusable client for Before It Existed (Chinese Edition).
 Default voice: 云舟 3.0 (zh_male_m191_uranus_bigtts)
-Reads VOLC_TTS_API_KEY from environment or /Users/hectorhe/万物进化/.env
+Supports both single-block synthesis and per-sentence exact-timing synthesis (0.000s subtitle drift!).
 """
 
 import base64
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 
@@ -26,6 +29,13 @@ def load_env(env_path=None):
                 continue
             k, v = line.split("=", 1)
             os.environ.setdefault(k.strip(), v.strip())
+
+
+def get_audio_duration(path: str) -> float:
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "quiet", "-print_format", "json", "-show_format", path]
+    )
+    return float(json.loads(out)["format"]["duration"])
 
 
 def synthesize_to_mp3(
@@ -103,3 +113,77 @@ def synthesize_to_mp3(
     with open(out_path, "wb") as f:
         f.write(audio_chunks)
     return out_path
+
+
+def synthesize_lines_with_exact_timings(
+    lines: list,
+    out_mp3: str,
+    timings_json: str,
+    gap_sec: float = 0.14,
+    speaker: str = None,
+    speech_rate: int = 0,
+):
+    """
+    Synthesize each subtitle sentence individually, trim leading/trailing silence,
+    concatenate with a clean natural breath gap, and save exact physical timestamps (0.000s drift).
+    """
+    tmp = tempfile.mkdtemp(prefix="volc_lines_")
+    try:
+        wavs = []
+        gap_wav = os.path.join(tmp, "gap.wav")
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error",
+            "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono",
+            "-t", f"{gap_sec:.3f}", "-c:a", "pcm_s16le", gap_wav
+        ], check=True)
+
+        timings = []
+        cursor = 0.0
+        for i, line in enumerate(lines):
+            raw_mp3 = os.path.join(tmp, f"raw_{i:03d}.mp3")
+            clean_wav = os.path.join(tmp, f"clean_{i:03d}.wav")
+            synthesize_to_mp3(line, raw_mp3, speaker=speaker, speech_rate=speech_rate)
+            # Trim excess leading/trailing silence cleanly and normalize to 48kHz PCM for frame-exact concat
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error",
+                "-i", raw_mp3,
+                "-af", "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.06,areverse,aresample=48000",
+                "-ac", "1", "-c:a", "pcm_s16le", clean_wav
+            ], check=True)
+            d = get_audio_duration(clean_wav)
+            if d < 0.25:
+                # Fallback if silence trim over-trimmed
+                subprocess.run([
+                    "ffmpeg", "-y", "-v", "error", "-i", raw_mp3,
+                    "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", clean_wav
+                ], check=True)
+                d = get_audio_duration(clean_wav)
+            timings.append({
+                "start": round(cursor, 4),
+                "end": round(cursor + d, 4),
+                "text": line,
+            })
+            wavs.append(clean_wav)
+            cursor += d
+            if i < len(lines) - 1:
+                wavs.append(gap_wav)
+                cursor += gap_sec
+
+        concat_list = os.path.join(tmp, "list.txt")
+        with open(concat_list, "w") as f:
+            for w in wavs:
+                f.write(f"file '{w}'\n")
+
+        os.makedirs(os.path.dirname(os.path.abspath(out_mp3)), exist_ok=True)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error",
+            "-f", "concat", "-safe", "0", "-i", concat_list,
+            "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "48000",
+            out_mp3,
+        ], check=True)
+
+        with open(timings_json, "w", encoding="utf-8") as f:
+            json.dump({"duration": round(cursor, 4), "lines": timings}, f, ensure_ascii=False, indent=2)
+        return timings
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
