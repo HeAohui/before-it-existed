@@ -176,116 +176,163 @@ def mix_voiceover(visual_sfx_mp4, voice_mp3, out_path, voice_delay_ms=0):
 
 
 def build_long_form():
-    print("==> Building EP07 Long-Form 1080p Video...")
+    import sys
+    sys.path.insert(0, "/Users/hectorhe/万物进化/scripts")
+    from timeline_sync import resolve_sentence_spans, write_av_sync_audit
+
+    print("==> Building EP07 Long-Form 1080p Video (0.00s Sentence-Bound AV Sync)...")
     os.makedirs(WORK_DIR, exist_ok=True)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    act_audios = [
-        ("01_Act1", os.path.join(AUD_DIR, "01_Act1_Hook.mp3")),
-        ("02_Act2", os.path.join(AUD_DIR, "02_Act2_StickChartsAndCompass.mp3")),
-        ("03_Act3", os.path.join(AUD_DIR, "03_Act3_LatitudeAndAstrolabe.mp3")),
-        ("04_Act4", os.path.join(AUD_DIR, "04_Act4_ScillyDisaster.mp3")),
-        ("05_Act5", os.path.join(AUD_DIR, "05_Act5_JohnHarrison.mp3")),
-        ("06_Act6", os.path.join(AUD_DIR, "06_Act6_CronometerToGPS.mp3")),
-        ("07_Act7", os.path.join(AUD_DIR, "07_Act7_ModernAndTeaser.mp3")),
+    ACT_PLANS = [
+        ("01_Act1", "01_Act1_Hook", 0.8, 0.2, 0.20, 0.25, [
+            {"lines": (0, 1), "label": "Midnight Atlantic ocean no GPS", "clips": [
+                {"type": "video", "src": "S01_MidnightOceanHook.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.22},
+                {"type": "image", "src": "S01_MidnightOceanHook.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 3), "label": "Hidden rocks danger & blind gamble", "clips": [
+                {"type": "image", "src": "S02_DarkRocksDanger.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (4, 4), "label": "Ancient sailors reading invisible waves", "clips": [
+                {"type": "video", "src": "S03_PolynesianCanoeSwell.mp4", "start": 0.0, "end": 2.2, "sfx_vol": 0.20},
+                {"type": "image", "src": "S03_PolynesianCanoeSwell.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (5, 5), "label": "20000 pound prize & carpenter's sea clock", "clips": [
+                {"type": "video", "src": "S16_H4SeaWatchClose.mp4", "start": 0.0, "end": 4.8, "sfx_vol": 0.18},
+                {"type": "image", "src": "S16_H4SeaWatchClose.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (6, 6), "label": "Ocean navigation evolution timeline", "clips": [
+                {"type": "video", "src": "S21_NavigationEvolutionLine.mp4", "start": 0.0, "end": 4.5, "sfx_vol": 0.18},
+                {"type": "image", "src": "S21_NavigationEvolutionLine.jpg", "mode": "pan_right"},
+            ]},
+        ]),
+        ("02_Act2", "02_Act2_StickChartsAndCompass", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 2), "label": "Polynesian Pacific wayfinders crossing open sea", "clips": [
+                {"type": "video", "src": "S03_PolynesianCanoeSwell.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.22},
+                {"type": "image", "src": "S03_PolynesianCanoeSwell.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (3, 4), "label": "Marshall Islands stick charts ocean swells", "clips": [
+                {"type": "image", "src": "S04_StickChartClose.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (5, 6), "label": "Feeling island swells on canoe hull & fog limit", "clips": [
+                {"type": "image", "src": "S03_PolynesianCanoeSwell.jpg", "mode": "pan_right"},
+            ]},
+            {"lines": (7, 9), "label": "11th-century Song Dynasty water magnetic compass", "clips": [
+                {"type": "video", "src": "S05_SongWaterCompass.mp4", "start": 0.0, "end": 4.4, "sfx_vol": 0.20},
+                {"type": "image", "src": "S05_SongWaterCompass.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (10, 10), "label": "Compass brutal flaw heading without position", "clips": [
+                {"type": "image", "src": "S06_CompassPainPoint.jpg", "mode": "zoom_out"},
+            ]},
+        ]),
+        ("03_Act3", "03_Act3_LatitudeAndAstrolabe", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 3), "label": "Late 15th-century brass mariner's astrolabe", "clips": [
+                {"type": "video", "src": "S07_MarinerAstrolabe.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.22},
+                {"type": "image", "src": "S07_MarinerAstrolabe.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (4, 5), "label": "1730s mirrored sextant unlocking latitude", "clips": [
+                {"type": "image", "src": "S08_SextantHorizon.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (6, 7), "label": "Running down the latitude vs missing east-west", "clips": [
+                {"type": "image", "src": "S09_LatitudeVsLongitudeMap.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (8, 8), "label": "Missing longitude jagged rocks ahead", "clips": [
+                {"type": "image", "src": "S02_DarkRocksDanger.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
+        ("04_Act4", "04_Act4_ScillyDisaster", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 3), "label": "1707 fog dead reckoning knotted rope & currents", "clips": [
+                {"type": "image", "src": "S10_DeadReckoningRope.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S10_DeadReckoningRope.jpg", "mode": "pan_right", "weight": 1.0},
+            ]},
+            {"lines": (4, 6), "label": "1707 Scilly Isles shipwreck 1500 sailors lost", "clips": [
+                {"type": "video", "src": "S11_ScillyShipwreck1707.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.25},
+                {"type": "image", "src": "S11_ScillyShipwreck1707.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (7, 8), "label": "1714 Parliament Longitude Act 20000 pound prize", "clips": [
+                {"type": "image", "src": "S12_LongitudePrizeHall.jpg", "mode": "pan_right", "weight": 1.1},
+                {"type": "image", "src": "S12_LongitudePrizeHall.jpg", "mode": "zoom_in", "weight": 1.0},
+            ]},
+        ]),
+        ("05_Act5", "05_Act5_JohnHarrison", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 1), "label": "Earth spins 15 degrees per hour math", "clips": [
+                {"type": "image", "src": "S13_EarthTimeRotation.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 2), "label": "Pendulum clocks going haywire at sea", "clips": [
+                {"type": "video", "src": "S14_PendulumClockBroken.mp4", "start": 0.0, "end": 6.8, "sfx_vol": 0.24},
+                {"type": "image", "src": "S14_PendulumClockBroken.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (3, 6), "label": "John Harrison carpenter workshop H1-H3", "clips": [
+                {"type": "image", "src": "S15_HarrisonH1Workshop.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S15_HarrisonH1Workshop.jpg", "mode": "pan_right", "weight": 1.0},
+            ]},
+            {"lines": (7, 8), "label": "1759 H4 five-inch sea watch Jamaica voyage", "clips": [
+                {"type": "video", "src": "S16_H4SeaWatchClose.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S16_H4SeaWatchClose.jpg", "mode": "zoom_out"},
+            ]},
+        ]),
+        ("06_Act6", "06_Act6_CronometerToGPS", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 0), "label": "Longitude Board stalling & King George III", "clips": [
+                {"type": "image", "src": "S17_RoyalBoardDebate.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (1, 3), "label": "Marine chronometer box & cloudy sky pain points", "clips": [
+                {"type": "image", "src": "S18_ShipChronometerBox.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S18_ShipChronometerBox.jpg", "mode": "zoom_out", "weight": 1.0},
+            ]},
+            {"lines": (4, 5), "label": "1978-1995 GPS satellite constellation in orbit", "clips": [
+                {"type": "video", "src": "S19_GPSSatellitesOrbit.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S19_GPSSatellitesOrbit.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (6, 6), "label": "Atomic clock accurate to billionths of a second", "clips": [
+                {"type": "image", "src": "S20_AtomicClockCore.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (7, 7), "label": "Phone locking 4 satellites at light speed", "clips": [
+                {"type": "image", "src": "S19_GPSSatellitesOrbit.jpg", "mode": "zoom_out"},
+            ]},
+        ]),
+        ("07_Act7", "07_Act7_ModernAndTeaser", 0.0, 2.5, 0.25, 0.65, [
+            {"lines": (0, 2), "label": "Mastering time from Harrison H4 to GPS", "clips": [
+                {"type": "video", "src": "S21_NavigationEvolutionLine.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.18},
+                {"type": "image", "src": "S21_NavigationEvolutionLine.jpg", "mode": "pan_right"},
+            ]},
+            {"lines": (3, 4), "label": "Atomic clocks in orbit & blue dot remembrance", "clips": [
+                {"type": "video", "src": "S19_GPSSatellitesOrbit.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.18},
+                {"type": "image", "src": "S01_MidnightOceanHook.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (5, 6), "label": "EP08 ancient hygiene before toilet paper teaser", "clips": [
+                {"type": "image", "src": "S22_EP08HygieneTeaser.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
     ]
-    durs = {name: get_duration(path) for name, path in act_audios}
-    print("Audio durations:", {k: round(v, 2) for k, v in durs.items()})
 
     act_outputs = []
     act_starts = {}
+    audit_by_act = []
+    durs = {}
     cursor = 0.0
 
-    # --- ACT 01: HOOK (50.64s + 0.8s pre-roll + 0.7s breath = 52.14s) ---
-    PRE_ROLL = 0.8
-    d1 = durs["01_Act1"] + PRE_ROLL + 0.7
-    act_starts["01_Act1"] = cursor + PRE_ROLL
-    c1 = []
-    p = os.path.join(WORK_DIR, "a1_01.mp4"); make_video_clip("S01_MidnightOceanHook.mp4", p, 0.0, 7.8, 0.22); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_02.mp4"); make_ken_burns("S02_DarkRocksDanger.jpg", 12.0, p, "zoom_in"); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_03.mp4"); make_video_clip("S03_PolynesianCanoeSwell.mp4", p, 0.0, 7.8, 0.20); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_04.mp4"); make_video_clip("S16_H4SeaWatchClose.mp4", p, 0.0, 7.8, 0.18); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_05.mp4"); make_video_clip("S21_NavigationEvolutionLine.mp4", p, 0.0, 7.8, 0.18); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_06.mp4"); make_ken_burns("S01_MidnightOceanHook.jpg", d1 - 43.2, p, "zoom_out"); c1.append(p)
-    v1 = os.path.join(WORK_DIR, "act1_vis.mp4"); concat_clips(c1, v1, 0.20, 0.25)
-    o1 = os.path.join(WORK_DIR, "act1_final.mp4"); mix_voiceover(v1, act_audios[0][1], o1, voice_delay_ms=int(PRE_ROLL * 1000))
-    act_outputs.append(o1); cursor += get_duration(o1); print("  Done 01_Act1")
-
-    # --- ACT 02: POLYNESIAN STICK CHARTS & SONG COMPASS (77.60s + 0.7s = 78.30s) ---
-    act_starts["02_Act2"] = cursor; d2 = durs["02_Act2"] + 0.7
-    c2 = []
-    p = os.path.join(WORK_DIR, "a2_01.mp4"); make_video_clip("S03_PolynesianCanoeSwell.mp4", p, 0.0, 7.8, 0.22); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_02.mp4"); make_ken_burns("S04_StickChartClose.jpg", 16.0, p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_03.mp4"); make_ken_burns("S03_PolynesianCanoeSwell.jpg", 13.0, p, "pan_right"); c2.append(p)
-    # S05 QA trim: 0.0-4.4s (cuts 5s+ vertical needle glitch)
-    p = os.path.join(WORK_DIR, "a2_04.mp4"); make_video_clip("S05_SongWaterCompass.mp4", p, 0.0, 4.4, 0.20); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_05.mp4"); make_ken_burns("S05_SongWaterCompass.jpg", 14.0, p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_06.mp4"); make_ken_burns("S06_CompassPainPoint.jpg", d2 - 55.2, p, "zoom_out"); c2.append(p)
-    v2 = os.path.join(WORK_DIR, "act2_vis.mp4"); concat_clips(c2, v2, 0.25, 0.25)
-    o2 = os.path.join(WORK_DIR, "act2_final.mp4"); mix_voiceover(v2, act_audios[1][1], o2)
-    act_outputs.append(o2); cursor += get_duration(o2); print("  Done 02_Act2")
-
-    # --- ACT 03: ASTROLABE, SEXTANT & LATITUDE (64.16s + 0.7s = 64.86s) ---
-    act_starts["03_Act3"] = cursor; d3 = durs["03_Act3"] + 0.7
-    c3 = []
-    p = os.path.join(WORK_DIR, "a3_01.mp4"); make_video_clip("S07_MarinerAstrolabe.mp4", p, 0.0, 7.8, 0.22); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_02.mp4"); make_ken_burns("S07_MarinerAstrolabe.jpg", 12.0, p, "zoom_out"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_03.mp4"); make_ken_burns("S08_SextantHorizon.jpg", 15.0, p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_04.mp4"); make_ken_burns("S09_LatitudeVsLongitudeMap.jpg", 15.0, p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_05.mp4"); make_ken_burns("S02_DarkRocksDanger.jpg", d3 - 49.8, p, "zoom_in"); c3.append(p)
-    v3 = os.path.join(WORK_DIR, "act3_vis.mp4"); concat_clips(c3, v3, 0.25, 0.25)
-    o3 = os.path.join(WORK_DIR, "act3_final.mp4"); mix_voiceover(v3, act_audios[2][1], o3)
-    act_outputs.append(o3); cursor += get_duration(o3); print("  Done 03_Act3")
-
-    # --- ACT 04: 1707 SCILLY DISASTER & 1714 £20,000 PRIZE (75.20s + 0.7s = 75.90s) ---
-    act_starts["04_Act4"] = cursor; d4 = durs["04_Act4"] + 0.7
-    c4 = []
-    p = os.path.join(WORK_DIR, "a4_01.mp4"); make_ken_burns("S10_DeadReckoningRope.jpg", 16.0, p, "zoom_in"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_02.mp4"); make_video_clip("S11_ScillyShipwreck1707.mp4", p, 0.0, 7.8, 0.25); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_03.mp4"); make_ken_burns("S11_ScillyShipwreck1707.jpg", 14.0, p, "zoom_out"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_04.mp4"); make_ken_burns("S12_LongitudePrizeHall.jpg", 18.0, p, "pan_right"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_05.mp4"); make_ken_burns("S12_LongitudePrizeHall.jpg", d4 - 55.8, p, "zoom_in"); c4.append(p)
-    v4 = os.path.join(WORK_DIR, "act4_vis.mp4"); concat_clips(c4, v4, 0.25, 0.25)
-    o4 = os.path.join(WORK_DIR, "act4_final.mp4"); mix_voiceover(v4, act_audios[3][1], o4)
-    act_outputs.append(o4); cursor += get_duration(o4); print("  Done 04_Act4")
-
-    # --- ACT 05: JOHN HARRISON H1 TO H4 (83.84s + 0.7s = 84.54s) ---
-    act_starts["05_Act5"] = cursor; d5 = durs["05_Act5"] + 0.7
-    c5 = []
-    p = os.path.join(WORK_DIR, "a5_01.mp4"); make_ken_burns("S13_EarthTimeRotation.jpg", 15.0, p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_02.mp4"); make_video_clip("S14_PendulumClockBroken.mp4", p, 0.0, 7.8, 0.24); c5.append(p)
-    # S15 QA fix: spotless 2K gouache still Ken Burns (skips 1.3s+ photorealistic morph)
-    p = os.path.join(WORK_DIR, "a5_03.mp4"); make_ken_burns("S15_HarrisonH1Workshop.jpg", 16.0, p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_04.mp4"); make_ken_burns("S15_HarrisonH1Workshop.jpg", 14.0, p, "pan_right"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_05.mp4"); make_video_clip("S16_H4SeaWatchClose.mp4", p, 0.0, 7.8, 0.20); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_06.mp4"); make_ken_burns("S16_H4SeaWatchClose.jpg", d5 - 60.6, p, "zoom_out"); c5.append(p)
-    v5 = os.path.join(WORK_DIR, "act5_vis.mp4"); concat_clips(c5, v5, 0.25, 0.25)
-    o5 = os.path.join(WORK_DIR, "act5_final.mp4"); mix_voiceover(v5, act_audios[4][1], o5)
-    act_outputs.append(o5); cursor += get_duration(o5); print("  Done 05_Act5")
-
-    # --- ACT 06: MARINE CHRONOMETER TO GPS SATELLITES (69.76s + 0.7s = 70.46s) ---
-    act_starts["06_Act6"] = cursor; d6 = durs["06_Act6"] + 0.7
-    c6 = []
-    p = os.path.join(WORK_DIR, "a6_01.mp4"); make_ken_burns("S17_RoyalBoardDebate.jpg", 14.0, p, "zoom_in"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_02.mp4"); make_ken_burns("S18_ShipChronometerBox.jpg", 16.0, p, "zoom_in"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_03.mp4"); make_video_clip("S19_GPSSatellitesOrbit.mp4", p, 0.0, 7.8, 0.20); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_04.mp4"); make_ken_burns("S20_AtomicClockCore.jpg", 16.0, p, "zoom_in"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_05.mp4"); make_ken_burns("S19_GPSSatellitesOrbit.jpg", d6 - 53.8, p, "zoom_out"); c6.append(p)
-    v6 = os.path.join(WORK_DIR, "act6_vis.mp4"); concat_clips(c6, v6, 0.25, 0.25)
-    o6 = os.path.join(WORK_DIR, "act6_final.mp4"); mix_voiceover(v6, act_audios[5][1], o6)
-    act_outputs.append(o6); cursor += get_duration(o6); print("  Done 06_Act6")
-
-    # --- ACT 07: MASTERING TIME + EP08 HYGIENE TEASER (62.96s + 2.5s outro = 65.46s) ---
-    act_starts["07_Act7"] = cursor; d7 = durs["07_Act7"] + 2.5
-    c7 = []
-    p = os.path.join(WORK_DIR, "a7_01.mp4"); make_video_clip("S21_NavigationEvolutionLine.mp4", p, 0.0, 7.8, 0.18); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_02.mp4"); make_ken_burns("S21_NavigationEvolutionLine.jpg", 14.0, p, "pan_right"); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_03.mp4"); make_video_clip("S19_GPSSatellitesOrbit.mp4", p, 0.0, 7.8, 0.18); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_04.mp4"); make_ken_burns("S01_MidnightOceanHook.jpg", 15.0, p, "zoom_in"); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_05.mp4"); make_ken_burns("S22_EP08HygieneTeaser.jpg", d7 - 44.6, p, "zoom_in"); c7.append(p)
-    v7 = os.path.join(WORK_DIR, "act7_vis.mp4"); concat_clips(c7, v7, 0.25, 0.65)
-    o7 = os.path.join(WORK_DIR, "act7_final.mp4"); mix_voiceover(v7, act_audios[6][1], o7)
-    act_outputs.append(o7); cursor += get_duration(o7); print("  Done 07_Act7")
+    for act_key, base_name, pre_roll, post_pad, f_in, f_out, segments in ACT_PLANS:
+        mp3_path = os.path.join(AUD_DIR, f"{base_name}.mp3")
+        timings_path = os.path.join(AUD_DIR, f"{base_name}.timings.json")
+        durs[act_key] = get_duration(mp3_path)
+        act_starts[act_key] = cursor + pre_roll
+        resolved_clips, rows, _ = resolve_sentence_spans(timings_path, segments, pre_roll=pre_roll, post_pad=post_pad)
+        c_list = []
+        for idx, c in enumerate(resolved_clips):
+            out_c = os.path.join(WORK_DIR, f"{act_key}_{idx:02d}.mp4")
+            if c["type"] == "video":
+                make_video_clip(c["src"], out_c, c["start"], c["end"], c.get("sfx_vol", 0.20))
+            else:
+                make_ken_burns(c["src"], c["duration"], out_c, c.get("mode", "zoom_in"))
+            c_list.append(out_c)
+        vis_mp4 = os.path.join(WORK_DIR, f"{act_key}_vis.mp4")
+        concat_clips(c_list, vis_mp4, fade_in=f_in, fade_out=f_out)
+        fin_act = os.path.join(WORK_DIR, f"{act_key}_final.mp4")
+        mix_voiceover(vis_mp4, mp3_path, fin_act, voice_delay_ms=int(pre_roll * 1000))
+        act_outputs.append(fin_act)
+        audit_by_act.append((act_key, rows))
+        cursor += get_duration(fin_act)
+        print(f"  Done {act_key} (total cursor={cursor:.2f}s)")
 
     final_mp4 = os.path.join(OUT_DIR, "EP07_BeforeGPS_EN_1080p.mp4")
     list_file = os.path.join(WORK_DIR, "all_acts.txt")
@@ -299,6 +346,7 @@ def build_long_form():
         final_mp4
     ])
     print("==> Long-Form DONE:", final_mp4, f"({get_duration(final_mp4):.2f}s)")
+    write_av_sync_audit(audit_by_act, act_starts, os.path.join(OUT_DIR, "EP07_AV_Sync_Audit.txt"))
     return act_starts, durs
 
 
@@ -571,25 +619,34 @@ def build_srt(act_starts, durs):
         ],
     }
     srt_path = os.path.join(OUT_DIR, "EP07_BeforeGPS_EN.srt")
+    act_file_map = [
+        ("01_Act1", "01_Act1_Hook.timings.json"),
+        ("02_Act2", "02_Act2_StickChartsAndCompass.timings.json"),
+        ("03_Act3", "03_Act3_LatitudeAndAstrolabe.timings.json"),
+        ("04_Act4", "04_Act4_ScillyDisaster.timings.json"),
+        ("05_Act5", "05_Act5_JohnHarrison.timings.json"),
+        ("06_Act6", "06_Act6_CronometerToGPS.timings.json"),
+        ("07_Act7", "07_Act7_ModernAndTeaser.timings.json"),
+    ]
     idx = 1
     with open(srt_path, "w", encoding="utf-8") as f:
-        for act_name, lines in scripts.items():
+        for act_name, fname in act_file_map:
             start_t = act_starts[act_name]
-            act_d = durs[act_name]
-            total_chars = sum(len(x) for x in lines)
-            cur = start_t
-            for line in lines:
-                seg_d = act_d * (len(line) / total_chars)
-                f.write(f"{idx}\n{fmt_srt_time(cur)} --> {fmt_srt_time(cur + seg_d - 0.05)}\n{line}\n\n")
-                cur += seg_d
+            tdata = json.load(open(os.path.join(AUD_DIR, fname), "r", encoding="utf-8"))
+            for item in tdata["lines"]:
+                st = start_t + item["start"]
+                ed = start_t + item["end"]
+                f.write(f"{idx}\n{fmt_srt_time(st)} --> {fmt_srt_time(ed)}\n{item['text']}\n\n")
                 idx += 1
-    print("==> SRT DONE:", srt_path)
+    print(f"==> Exact-Timing SRT DONE ({idx - 1} entries):", srt_path)
 
 
 if __name__ == "__main__":
+    import sys
     act_starts, durs = build_long_form()
     print("ACT_STARTS_JSON:", json.dumps({k: round(v, 2) for k, v in act_starts.items()}))
     build_srt(act_starts, durs)
-    build_shorts_with_subs()
+    if "--long-only" not in sys.argv:
+        build_shorts_with_subs()
     shutil.rmtree(WORK_DIR, ignore_errors=True)
     print("ALL EP07 DONE! Outputs in:", OUT_DIR)

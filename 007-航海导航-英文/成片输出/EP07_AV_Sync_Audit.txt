@@ -1,0 +1,74 @@
+# Layer 6 Audio-Visual Sync Audit Report (0.00s Sentence-Bound Timeline)
+
+
+## 01_Act1 (Act Start: 0.80s)
+  [00:00 -> 00:16 | 15.71s] (Midnight Atlantic ocean no GPS) [S01_MidnightOceanHook.mp4, S01_MidnightOceanHook.jpg]
+      台词(L0..1): Imagine floating in the middle of the Atlantic Ocean at midnight. No land for two thousand miles. / No phone, no glowing blue dot, no GPS satellites overhead. Just pitch-black water in every direction.
+  [00:16 -> 00:35 | 19.02s] (Hidden rocks danger & blind gamble) [S02_DarkRocksDanger.jpg]
+      台词(L2..3): One tiny mistake in your position does not mean arriving late—it means smashing into hidden rocks or starving at sea. / For most of human history, crossing open water was a blind gamble. Yet long before satellites orbited Earth, humans still sailed across entire oceans with astonishing accuracy.
+  [00:35 -> 00:39 |  3.50s] (Ancient sailors reading invisible waves) [S03_PolynesianCanoeSwell.mp4, S03_PolynesianCanoeSwell.jpg]
+      台词(L4..4): How did ancient sailors read invisible waves like a roadmap?
+  [00:39 -> 00:46 |  7.22s] (20000 pound prize & carpenter's sea clock) [S16_H4SeaWatchClose.mp4, S16_H4SeaWatchClose.jpg]
+      台词(L5..5): And why did solving the deadliest puzzle on Earth take a twenty-thousand-pound prize and a village carpenter's clock?
+  [00:46 -> 00:52 |  6.07s] (Ocean navigation evolution timeline) [S21_NavigationEvolutionLine.mp4, S21_NavigationEvolutionLine.jpg]
+      台词(L6..6): Every breakthrough in ocean navigation was forced into existence by the fatal flaw of the tool before it.
+
+## 02_Act2 (Act Start: 51.62s)
+  [00:51 -> 01:09 | 18.05s] (Polynesian Pacific wayfinders crossing open sea) [S03_PolynesianCanoeSwell.mp4, S03_PolynesianCanoeSwell.jpg]
+      台词(L0..2): For millennia, most sailors clung to coastlines, terrified of losing sight of land. / Yet across the vast Pacific, Polynesian and Micronesian wayfinders achieved the impossible. / Without metal or paper, they crossed thousands of miles between tiny specks of coral.
+  [01:09 -> 01:24 | 14.86s] (Marshall Islands stick charts ocean swells) [S04_StickChartClose.jpg]
+      台词(L3..4): Marshall Islanders wove coconut-frond ribs and shells into frames called stick charts. These were not maps of land—they were maps of ocean swells. / When waves hit a distant island, they bend and bounce back in distinct ripples.
+  [01:24 -> 01:41 | 16.68s] (Feeling island swells on canoe hull & fog limit) [S03_PolynesianCanoeSwell.jpg]
+      台词(L5..6): Lying flat on a canoe hull, a master navigator could feel an unseen island thirty miles away through the rocking of the boat. / Still, wave-reading took decades to learn and only worked in familiar waters. Elsewhere, fog or storm clouds left sailors blind.
+  [01:41 -> 02:01 | 20.74s] (11th-century Song Dynasty water magnetic compass) [S05_SongWaterCompass.mp4, S05_SongWaterCompass.jpg]
+      台词(L7..9): Then, during China's eleventh-century Song Dynasty, everything shifted. / Scholars discovered that rubbing an iron needle with lodestone aligned it with Earth's magnetic field. / Floated in a bowl of water, the mariner's magnetic compass worked in pitch darkness and fog. Ships could finally hold a steady heading out in open water.
+  [02:01 -> 02:09 |  7.46s] (Compass brutal flaw heading without position) [S06_CompassPainPoint.jpg]
+      台词(L10..10): Yet the compass had one brutal flaw: it told you which way you were pointing, never where on Earth you actually were.
+
+## 03_Act3 (Act Start: 129.52s)
+  [02:09 -> 02:36 | 27.25s] (Late 15th-century brass mariner's astrolabe) [S07_MarinerAstrolabe.mp4, S07_MarinerAstrolabe.jpg]
+      台词(L0..3): To escape sailing blind, navigators looked to the sky. / By the late fifteenth century, European sailors adapted an ancient astronomical tool into the rugged brass mariner's astrolabe. / Unlike delicate land instruments that caught the wind, the sea version was heavy and cut with open spokes so gale-force gusts passed through. / Aligning its sighting arm with the North Star at night or the sun at noon measured the angle above the horizon.
+  [02:36 -> 02:49 | 12.30s] (1730s mirrored sextant unlocking latitude) [S08_SextantHorizon.jpg]
+      台词(L4..5): By the 1730s, the mirrored sextant made sightings far steadier on a rolling deck. / That angle unlocked half the map: latitude, your exact position north or south of the equator.
+  [02:49 -> 03:05 | 16.26s] (Running down the latitude vs missing east-west) [S09_LatitudeVsLongitudeMap.jpg]
+      台词(L6..7): Captains adopted a tactic called "running down the latitude"—sail north or south to your destination's line, then turn due east or west and pray. / Because here was the nightmare: the sky revealed how far north you were, never how far east or west.
+  [03:05 -> 03:13 |  8.54s] (Missing longitude jagged rocks ahead) [S02_DarkRocksDanger.jpg]
+      台词(L8..8): Without that missing coordinate—longitude—a captain had no idea whether jagged rocks lay two hundred miles ahead, or two hundred yards.
+
+## 04_Act4 (Act Start: 193.93s)
+  [03:13 -> 03:44 | 30.39s] (1707 fog dead reckoning knotted rope & currents) [S10_DeadReckoningRope.jpg, S10_DeadReckoningRope.jpg]
+      台词(L0..3): In October 1707, that blind spot triggered one of the worst maritime disasters in British history. / A powerful Royal Navy fleet led by Admiral Sir Cloudesley Shovell was sailing home to England after months at sea. / For days, thick autumn fog hid the sun and stars. Navigators relied on "dead reckoning"—guessing their speed by tossing a knotted rope overboard and counting sandglasses. / Unknown ocean currents quietly pushed the fleet miles off course.
+  [03:44 -> 04:07 | 22.75s] (1707 Scilly Isles shipwreck 1500 sailors lost) [S11_ScillyShipwreck1707.mp4, S11_ScillyShipwreck1707.jpg]
+      台词(L4..6): Believing they were safely in open water west of France, the fleet drove straight onto the razor-sharp rocks of the Scilly Isles. / Four massive warships sank in the dark, taking nearly 1,500 sailors—including the Admiral—to the bottom of the sea. / Britain was stunned. Empires and global trade depended on ships that could not even find their own coastline.
+  [04:07 -> 04:29 | 22.26s] (1714 Parliament Longitude Act 20000 pound prize) [S12_LongitudePrizeHall.jpg, S12_LongitudePrizeHall.jpg]
+      台词(L7..8): In 1714, Parliament passed the famous Longitude Act, offering a staggering prize of £20,000—worth tens of millions today—to anyone who could pinpoint a ship's east-west position within half a degree. / The greatest astronomers in Europe rushed to map the stars and moon. Almost nobody believed a humble clock could ever solve the sea.
+
+## 05_Act5 (Act Start: 269.41s)
+  [04:29 -> 04:50 | 21.07s] (Earth spins 15 degrees per hour math) [S13_EarthTimeRotation.jpg]
+      台词(L0..1): Yet the math linking time to longitude was brilliantly simple. Earth spins 360 degrees in 24 hours—exactly 15 degrees every hour. / If you carry a clock set to London time and compare it to local noon when the sun peaks overhead, every hour of difference means you are 15 degrees east or west of home.
+  [04:50 -> 04:59 |  9.08s] (Pendulum clocks going haywire at sea) [S14_PendulumClockBroken.mp4, S14_PendulumClockBroken.jpg]
+      台词(L2..2): One problem: on a pitching, humid, freezing-then-boiling ship, every pendulum clock on Earth went haywire within minutes.
+  [04:59 -> 05:31 | 31.95s] (John Harrison carpenter workshop H1-H3) [S15_HarrisonH1Workshop.jpg, S15_HarrisonH1Workshop.jpg]
+      台词(L3..6): Enter John Harrison, a self-taught Yorkshire village carpenter with zero formal university training. / Refusing to surrender to the astronomers, Harrison spent forty years inventing mechanisms that had never existed before. / His first marine timekeeper, H1, replaced the swinging pendulum with two linked brass balances that canceled out the ship's rocking—plus self-lubricating tropical wood gears that never rusted. / Still unsatisfied, he invented bimetallic temperature strips and friction-cutting roller bearings.
+  [05:31 -> 05:53 | 21.86s] (1759 H4 five-inch sea watch Jamaica voyage) [S16_H4SeaWatchClose.mp4, S16_H4SeaWatchClose.jpg]
+      台词(L7..8): Then, in 1759, Harrison stunned everyone by abandoning bulky clocks altogether. His masterpiece, H4, looked like a giant silver pocket watch just five inches wide. / On a brutal 81-day voyage across the Atlantic to Jamaica, H4 lost just five seconds—pinpointing the ship's longitude to within a single mile.
+
+## 06_Act6 (Act Start: 353.53s)
+  [05:53 -> 06:06 | 13.08s] (Longitude Board stalling & King George III) [S17_RoyalBoardDebate.jpg]
+      台词(L0..0): Even after H4 shattered every requirement, rival astronomers on the Longitude Board stalled for years, demanding blueprints and retests until King George III stepped in to defend the aging clockmaker.
+  [06:06 -> 06:31 | 24.59s] (Marine chronometer box & cloudy sky pain points) [S18_ShipChronometerBox.jpg, S18_ShipChronometerBox.jpg]
+      台词(L1..3): Once watchmakers simplified Harrison's design, the marine chronometer became standard gear on every ship, mapping the planet with precision. / Yet mechanical chronometers still had pain points. Early ones cost as much as a grand house, needed daily winding, / and still required an officer to shoot the sun with a sextant and crunch logarithm tables—useless when storm clouds hid the sky for a week.
+  [06:31 -> 06:48 | 17.29s] (1978-1995 GPS satellite constellation in orbit) [S19_GPSSatellitesOrbit.mp4, S19_GPSSatellitesOrbit.jpg]
+      台词(L4..5): Humans needed instant positioning in any weather, anywhere on Earth. That leap arrived from space. / In 1978, the United States launched the first experimental GPS satellite, and by 1995, the full constellation was live worldwide.
+  [06:48 -> 06:53 |  5.48s] (Atomic clock accurate to billionths of a second) [S20_AtomicClockCore.jpg]
+      台词(L6..6): Inside every satellite flies an atomic clock accurate to billionths of a second.
+  [06:53 -> 07:03 |  9.52s] (Phone locking 4 satellites at light speed) [S19_GPSSatellitesOrbit.jpg]
+      台词(L7..7): Your phone listens to radio timestamps from four satellites at once, measuring how long each signal traveled at light speed, and locks your position within meters.
+
+## 07_Act7 (Act Start: 423.58s)
+  [07:03 -> 07:30 | 26.83s] (Mastering time from Harrison H4 to GPS) [S21_NavigationEvolutionLine.mp4, S21_NavigationEvolutionLine.jpg]
+      台词(L0..2): Step back and marvel at that iron thread connecting the eighteenth century to your pocket. / Whether it was John Harrison's five-inch sea watch or a 24-satellite GPS network orbiting 12,000 miles above your head, the core secret never changed: to know where you are in space, you must master time. / Polynesian stick charts read the ocean's pulse, Chinese compasses conquered fog, astrolabes and sextants locked in latitude,
+  [07:30 -> 07:48 | 17.72s] (Atomic clocks in orbit & blue dot remembrance) [S19_GPSSatellitesOrbit.mp4, S01_MidnightOceanHook.jpg]
+      台词(L3..4): Harrison's chronometer cracked longitude, and atomic clocks in orbit turned the entire planet into an open map. / The next time a blue dot guides you effortlessly down an unfamiliar street, remember the 1,500 sailors lost in the fog and the stubborn carpenter who taught clocks to survive the sea.
+  [07:48 -> 08:08 | 20.68s] (EP08 ancient hygiene before toilet paper teaser) [S22_EP08HygieneTeaser.jpg]
+      台词(L5..6): And speaking of everyday things we never think twice about—next time on Before It Existed, we tackle one of the most awkward survival questions in human history: / before soft paper rolls sat in every bathroom, how did ancient Romans, Greeks, and medieval emperors stay clean? Subscribe so you do not miss it.

@@ -1,0 +1,66 @@
+# Layer 6 Audio-Visual Sync Audit Report (0.00s Sentence-Bound Timeline)
+
+
+## 01_Act1 (Act Start: 0.80s)
+  [00:00 -> 00:24 | 23.30s] (Blurry street hook without glasses) [S01_BlurryStreetHook.mp4, S01_BlurryStreetHook.jpg]
+      台词(L0..2): Imagine waking up tomorrow in a world where eyeglasses simply vanished. / Street signs smear into color. Faces across the room blur out. Every book, phone, and contract turns unreadable. / Today, over half of humanity relies on lenses to sharpen the world. Yet for ninety-nine percent of history, blurry vision had no cure.
+  [00:24 -> 00:35 | 11.52s] (Aging watchmaker career fading at 40) [S02_AgingWatchmaker.jpg]
+      台词(L3..4): If you were a watchmaker, a scribe, or a scholar, turning forty meant watching your career melt out of focus. / So how did billions of blurry-eyed humans survive before glasses?
+  [00:35 -> 00:41 |  5.50s] (Polished quartz reading stone to eyeball lens) [S05_MonkReadingStone.mp4, S05_MonkReadingStone.jpg]
+      台词(L5..5): And how did a dome of polished quartz evolve into a lens you can slip straight onto your eyeball?
+  [00:41 -> 00:47 |  5.88s] (Thousand-year optical evolution relay) [S21_OpticalEvolutionTimeline.jpg]
+      台词(L6..6): The answer is a thousand-year relay race against one stubborn flaw in human biology.
+
+## 02_Act2 (Act Start: 46.26s)
+  [00:46 -> 01:00 | 14.51s] (Roman water-filled glass globes) [S03_RomanWaterGlobe.jpg]
+      台词(L0..1): Before anyone balanced lenses on a nose, people tried whatever nature offered. / Wealthy Romans peered through water-filled glass globes to magnify tiny letters, while some squinted through polished emeralds to soothe tired eyes.
+  [01:00 -> 01:29 | 28.32s] (11th-century Cairo Alhazen Book of Optics) [S04_CairoOpticsStudy.mp4, S04_CairoOpticsStudy.jpg]
+      台词(L2..6): The real breakthrough arrived in eleventh-century Cairo. / Arab scholar Ibn al-Haytham—known in Europe as Alhazen—wrote the landmark Book of Optics. / For a thousand years, thinkers argued that eyes shot invisible beams outward to touch objects. / Alhazen proved the opposite: light bounces off objects and enters the eye. / He also showed how a curved slice of clear glass bends light to magnify whatever lies beneath it.
+  [01:29 -> 01:48 | 19.46s] (Medieval European monks reading stones) [S05_MonkReadingStone.mp4, S05_MonkReadingStone.jpg]
+      台词(L7..9): Once translated into Latin, medieval European monks put his math to work. / They ground quartz, rock crystal, and beryl into smooth domes called reading stones. / Placed flat on parchment, a reading stone turned cramped ink into crisp, giant letters. For aging scribes, it felt like magic.
+  [01:48 -> 02:11 | 22.56s] (Reading stone pain point desk-bound) [S06_ReadingStonePainPoint.jpg, S06_ReadingStonePainPoint.jpg]
+      台词(L10..13): Yet it carried a glaring pain point. A reading stone only worked when pressed flat against a page. / Lift it an inch, and the image warped into nonsense. Sliding it word by word made your arm ache. / Worse, it could never help you see across a room or recognize a face down the street. / Humans needed lenses that could leave the desk and travel with the eyes.
+
+## 03_Act3 (Act Start: 131.21s)
+  [02:11 -> 02:30 | 19.77s] (1286 northern Italy Venice glassmaking) [S07_VeniceGlassWorkshop.mp4, S07_VeniceGlassWorkshop.jpg]
+      台词(L0..1): Around 1286, in northern Italy—near Pisa or the glassmaking hub of Venice—an unknown craftsman changed civilization. / Instead of placing one heavy crystal on a page, he set two convex glass lenses into rings of wood, horn, or leather, and joined their handles with a single iron rivet.
+  [02:30 -> 02:58 | 27.45s] (First wearable rivet spectacles & Renaissance boost) [S08_RivetSpectaclesClose.jpg, S08_RivetSpectaclesClose.jpg]
+      台词(L2..5): These were the first wearable glasses, called rivet spectacles. / In 1305, Italian friar Giordano da Pisa praised them in a sermon, marveling that a craft under twenty years old was already the finest on earth. / Overnight, aging artisans, merchants, and scholars gained decades of productive life. / Historians even credit spectacles with accelerating the Renaissance, letting older minds keep reading, copying, and inventing.
+  [02:58 -> 03:18 | 20.00s] (No arms pinching nose and shattering on sneeze) [S09_PinchingNoseFall.mp4, S09_PinchingNoseFall.jpg]
+      台词(L6..8): Yet early spectacles had two maddening flaws. First, they had no arms to stay on your face. / Wearers pinched the bridge painfully onto their nose, held them up by hand, or tied silk ribbons weighted with tiny lead balls behind their ears. / Sneeze once, and your expensive lenses shattered on the stone floor.
+  [03:18 -> 03:39 | 20.95s] (Convex vs mid-15th century concave lenses) [S10_ConcaveVsConvex.jpg]
+      台词(L9..10): Second, early convex lenses only curved outward to fix farsightedness. If you were nearsighted, anything past arm's length stayed a hopeless haze. / It took another hundred and fifty years—until the mid-fifteenth century—before glassmakers ground inward-curving concave lenses, finally bringing distant horizons into sharp focus.
+
+## 04_Act4 (Act Start: 219.46s)
+  [03:39 -> 03:58 | 19.21s] (400 years of straps headbands and pince-nez) [S11_AwkwardStrapsPinceNez.jpg, S11_AwkwardStrapsPinceNez.jpg]
+      台词(L0..2): For over four centuries after Italy's breakthrough, wearing glasses remained a balancing act. / People tried leather straps, heavy metal headbands, and spring-loaded nose pinchers called pince-nez that left red dents on every bridge. / Glasses worked, yet looked awkward enough that many hid them in public.
+  [03:58 -> 04:29 | 30.36s] (1727 Edward Scarlett rigid temple arms hands-free) [S12_LondonTempleArms.mp4, S12_LondonTempleArms.jpg]
+      台词(L3..6): Then, around 1727, London optician Edward Scarlett popularized a simple upgrade: rigid sidepieces called temple arms. / Instead of gripping the nose like a vise, these straight rods reached back to press gently against the temples, ending in flat spiral loops. / Soon, craftsmen added hinges and curved hooks that tucked behind the ears. / For the first time in history, spectacles stayed put while you walked, worked, or leaned over a bench—completely hands-free.
+  [04:29 -> 04:46 | 17.50s] (Cheaper glass and booming newspapers) [S13_NewspaperCrowdGlasses.jpg]
+      台词(L7..9): That tiny hinge turned eyewear from a clumsy desk tool into an everyday part of the human face. / With cheaper glass and booming printed newspapers, glasses spread from royal courts to ordinary workshops. / Yet wearing glasses all day quickly exposed a brand-new annoyance.
+
+## 05_Act5 (Act Start: 286.63s)
+  [04:46 -> 05:13 | 26.84s] (1784 Benjamin Franklin Paris dinner juggling) [S14_ParisDinnerJuggling.jpg, S14_ParisDinnerJuggling.jpg]
+      台词(L0..2): By 1784, seventy-eight-year-old Benjamin Franklin was living in Paris as an American diplomat—and he was deeply annoyed. / Like millions of older adults, he needed one pair of glasses to read a letter in his lap, and another pair to see a dinner guest across the table. / Constantly swapping frames drove him mad. In a letter to a friend, he complained he could not tell what he was eating and who was speaking at the same time.
+  [05:13 -> 05:27 | 13.56s] (Slicing lenses straight across the middle) [S15_SlicingLensesBifocal.jpg, S15_SlicingLensesBifocal.mp4]
+      台词(L3..4): So Franklin brought both pairs to a Parisian optician with a bold order: slice every lens straight across the middle, and mount half of each inside one frame. / Distance glass went on top; reading glass went on the bottom.
+  [05:27 -> 05:53 | 26.93s] (Bifocal perspective & dreaming of ditching frames) [S16_BifocalPerspective.jpg, S16_BifocalPerspective.jpg]
+      台词(L5..8): With a quick flick of the eyes—up for the room, down for the page—one pair did the job of two. / Franklin had invented bifocals, boasting he could now follow French dinner chatter because he could watch people's lips while still seeing his plate. / Bifocals ended the two-pair juggling act, yet one dream lingered. / Glasses still fogged in rain, slipped down sweaty noses, and shattered during sports. What if we could ditch the frame altogether?
+
+## 06_Act6 (Act Start: 354.09s)
+  [05:54 -> 06:28 | 33.95s] (1888 Adolf Fick blown glass scleral contact shells) [S17_BlownGlassContact.mp4, S17_BlownGlassContact.jpg]
+      台词(L0..3): That question sparked one of the wildest experiments in medical history. / In 1888, German ophthalmologist Adolf Eugen Fick crafted the first working contact lenses—not from soft plastic, but from heavy blown glass. / These giant scleral shells covered both the iris and most of the white of the eye. They sharpened sight, at a brutal price. / Solid glass blocked oxygen from reaching the cornea, suffocating the eye. Wearers barely lasted two hours before burning pain and cloudy fog forced them out.
+  [06:28 -> 06:51 | 23.47s] (1961 Otto Wichterle Prague kitchen table hydrogel) [S18_KitchenTableHydrogel.mp4, S18_KitchenTableHydrogel.jpg]
+      台词(L4..6): Seventy years later, salvation arrived on a kitchen table in Prague. / In 1961, Czech chemist Otto Wichterle invented a water-loving polymer called hydrogel. When officials cut his lab funding, he refused to quit. / He built a spinning caster at home from a children's metal building set and a bicycle dynamo, spinning liquid gel into the first soft contact lenses.
+  [06:51 -> 06:57 |  6.05s] (Breathable weightless soft contact lens) [S19_SoftLensFingertip.jpg]
+      台词(L7..7): Because hydrogel absorbed water and let oxygen pass through, lenses finally felt weightless.
+  [06:57 -> 07:14 | 16.57s] (1990s LASIK excimer laser sculpting cornea) [S20_LasikLaserBeam.mp4, S20_LasikLaserBeam.jpg]
+      台词(L8..9): Then, in the 1990s, vision correction went even further with LASIK. / Instead of placing glass or gel before the eye, doctors used an ultraviolet excimer laser to vaporize microscopic layers of the cornea, sculpting a permanent lens directly into living tissue.
+
+## 07_Act7 (Act Start: 434.25s)
+  [07:14 -> 07:41 | 27.25s] (Thousand-year optical evolution chain) [S21_OpticalEvolutionTimeline.jpg]
+      台词(L0..2): Step back and look at that thousand-year chain. Every breakthrough solved one frustration and immediately exposed the next. / Reading stones freed scribes from squint-inducing ink, but chained them to the desk. Italian rivet spectacles lifted lenses into the air, yet pinched noses in pain. / Temple arms freed our hands, bifocals ended frame-swapping, hydrogel erased the frames, and lasers reshaped the eye itself.
+  [07:41 -> 08:03 | 21.50s] (Liquid-crystal lenses smart glasses & crisp edge) [S01_BlurryStreetHook.mp4, S19_SoftLensFingertip.jpg]
+      台词(L3..4): Today, engineers are pushing further, building liquid-crystal lenses that shift focus electronically and featherweight smart glasses that weave digital data into our field of view. / The next time you slide on glasses or blink through soft contacts, remember the monks, glassmakers, diplomats, and kitchen-table rebels who fought for every crisp edge you see.
+  [08:03 -> 08:28 | 25.18s] (EP07 ocean navigation before GPS teaser) [S22_EP07NavigationTeaser.jpg]
+      台词(L5..7): Now that humans could see the horizon clearly, a bigger puzzle waited beyond the shore. / Before GPS satellites orbited Earth, how did sailors cross pitch-black oceans without getting lost? / From Polynesian stick charts and spinning iron needles to a wooden clock that conquered longitude, that is our story next time on Before It Existed. Subscribe so you do not miss it.

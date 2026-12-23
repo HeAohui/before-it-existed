@@ -178,122 +178,151 @@ def mix_voiceover(visual_sfx_mp4, voice_mp3, out_path, voice_delay_ms=0):
 
 
 def build_long_form():
-    print("==> Building EP06 Long-Form 1080p Video...")
+    import sys
+    sys.path.insert(0, "/Users/hectorhe/万物进化/scripts")
+    from timeline_sync import resolve_sentence_spans, write_av_sync_audit
+
+    print("==> Building EP06 Long-Form 1080p Video (0.00s Sentence-Bound AV Sync)...")
     os.makedirs(WORK_DIR, exist_ok=True)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    act_audios = [
-        ("01_Act1", os.path.join(AUD_DIR, "01_Act1_Hook.mp3")),
-        ("02_Act2", os.path.join(AUD_DIR, "02_Act2_ReadingStones.mp3")),
-        ("03_Act3", os.path.join(AUD_DIR, "03_Act3_RivetSpectacles.mp3")),
-        ("04_Act4", os.path.join(AUD_DIR, "04_Act4_TempleArms.mp3")),
-        ("05_Act5", os.path.join(AUD_DIR, "05_Act5_Bifocals.mp3")),
-        ("06_Act6", os.path.join(AUD_DIR, "06_Act6_ContactsAndLasik.mp3")),
-        ("07_Act7", os.path.join(AUD_DIR, "07_Act7_ModernAndTeaser.mp3")),
+    ACT_PLANS = [
+        ("01_Act1", "01_Act1_Hook", 0.8, 0.2, 0.20, 0.25, [
+            {"lines": (0, 2), "label": "Blurry street hook without glasses", "clips": [
+                {"type": "video", "src": "S01_BlurryStreetHook.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S01_BlurryStreetHook.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (3, 4), "label": "Aging watchmaker career fading at 40", "clips": [
+                {"type": "image", "src": "S02_AgingWatchmaker.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (5, 5), "label": "Polished quartz reading stone to eyeball lens", "clips": [
+                {"type": "video", "src": "S05_MonkReadingStone.mp4", "start": 0.0, "end": 4.2, "sfx_vol": 0.18},
+                {"type": "image", "src": "S05_MonkReadingStone.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (6, 6), "label": "Thousand-year optical evolution relay", "clips": [
+                {"type": "image", "src": "S21_OpticalEvolutionTimeline.jpg", "mode": "pan_right"},
+            ]},
+        ]),
+        ("02_Act2", "02_Act2_ReadingStones", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 1), "label": "Roman water-filled glass globes", "clips": [
+                {"type": "image", "src": "S03_RomanWaterGlobe.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 6), "label": "11th-century Cairo Alhazen Book of Optics", "clips": [
+                {"type": "video", "src": "S04_CairoOpticsStudy.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S04_CairoOpticsStudy.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (7, 9), "label": "Medieval European monks reading stones", "clips": [
+                {"type": "video", "src": "S05_MonkReadingStone.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S05_MonkReadingStone.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (10, 13), "label": "Reading stone pain point desk-bound", "clips": [
+                {"type": "image", "src": "S06_ReadingStonePainPoint.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S06_ReadingStonePainPoint.jpg", "mode": "zoom_out", "weight": 1.0},
+            ]},
+        ]),
+        ("03_Act3", "03_Act3_RivetSpectacles", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 1), "label": "1286 northern Italy Venice glassmaking", "clips": [
+                {"type": "video", "src": "S07_VeniceGlassWorkshop.mp4", "start": 0.0, "end": 4.6, "sfx_vol": 0.20},
+                {"type": "image", "src": "S07_VeniceGlassWorkshop.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 5), "label": "First wearable rivet spectacles & Renaissance boost", "clips": [
+                {"type": "image", "src": "S08_RivetSpectaclesClose.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S08_RivetSpectaclesClose.jpg", "mode": "zoom_out", "weight": 1.0},
+            ]},
+            {"lines": (6, 8), "label": "No arms pinching nose and shattering on sneeze", "clips": [
+                {"type": "video", "src": "S09_PinchingNoseFall.mp4", "start": 0.0, "end": 3.2, "sfx_vol": 0.22},
+                {"type": "image", "src": "S09_PinchingNoseFall.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (9, 10), "label": "Convex vs mid-15th century concave lenses", "clips": [
+                {"type": "image", "src": "S10_ConcaveVsConvex.jpg", "mode": "pan_right"},
+            ]},
+        ]),
+        ("04_Act4", "04_Act4_TempleArms", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 2), "label": "400 years of straps headbands and pince-nez", "clips": [
+                {"type": "image", "src": "S11_AwkwardStrapsPinceNez.jpg", "mode": "pan_right", "weight": 1.1},
+                {"type": "image", "src": "S11_AwkwardStrapsPinceNez.jpg", "mode": "zoom_in", "weight": 1.0},
+            ]},
+            {"lines": (3, 6), "label": "1727 Edward Scarlett rigid temple arms hands-free", "clips": [
+                {"type": "video", "src": "S12_LondonTempleArms.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S12_LondonTempleArms.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (7, 9), "label": "Cheaper glass and booming newspapers", "clips": [
+                {"type": "image", "src": "S13_NewspaperCrowdGlasses.jpg", "mode": "pan_left"},
+            ]},
+        ]),
+        ("05_Act5", "05_Act5_Bifocals", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 2), "label": "1784 Benjamin Franklin Paris dinner juggling", "clips": [
+                {"type": "image", "src": "S14_ParisDinnerJuggling.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S14_ParisDinnerJuggling.jpg", "mode": "pan_right", "weight": 1.0},
+            ]},
+            {"lines": (3, 4), "label": "Slicing lenses straight across the middle", "clips": [
+                {"type": "image", "src": "S15_SlicingLensesBifocal.jpg", "mode": "zoom_in"},
+                {"type": "video", "src": "S15_SlicingLensesBifocal.mp4", "start": 5.6, "end": 7.8, "sfx_vol": 0.18},
+            ]},
+            {"lines": (5, 8), "label": "Bifocal perspective & dreaming of ditching frames", "clips": [
+                {"type": "image", "src": "S16_BifocalPerspective.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "S16_BifocalPerspective.jpg", "mode": "zoom_out", "weight": 1.0},
+            ]},
+        ]),
+        ("06_Act6", "06_Act6_ContactsAndLasik", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 3), "label": "1888 Adolf Fick blown glass scleral contact shells", "clips": [
+                {"type": "video", "src": "S17_BlownGlassContact.mp4", "start": 0.0, "end": 1.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S17_BlownGlassContact.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (4, 6), "label": "1961 Otto Wichterle Prague kitchen table hydrogel", "clips": [
+                {"type": "video", "src": "S18_KitchenTableHydrogel.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.22},
+                {"type": "image", "src": "S18_KitchenTableHydrogel.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (7, 7), "label": "Breathable weightless soft contact lens", "clips": [
+                {"type": "image", "src": "S19_SoftLensFingertip.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (8, 9), "label": "1990s LASIK excimer laser sculpting cornea", "clips": [
+                {"type": "video", "src": "S20_LasikLaserBeam.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.20},
+                {"type": "image", "src": "S20_LasikLaserBeam.jpg", "mode": "zoom_out"},
+            ]},
+        ]),
+        ("07_Act7", "07_Act7_ModernAndTeaser", 0.0, 2.5, 0.25, 0.65, [
+            {"lines": (0, 2), "label": "Thousand-year optical evolution chain", "clips": [
+                {"type": "image", "src": "S21_OpticalEvolutionTimeline.jpg", "mode": "pan_right"},
+            ]},
+            {"lines": (3, 4), "label": "Liquid-crystal lenses smart glasses & crisp edge", "clips": [
+                {"type": "video", "src": "S01_BlurryStreetHook.mp4", "start": 0.0, "end": 7.8, "sfx_vol": 0.18},
+                {"type": "image", "src": "S19_SoftLensFingertip.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (5, 7), "label": "EP07 ocean navigation before GPS teaser", "clips": [
+                {"type": "image", "src": "S22_EP07NavigationTeaser.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
     ]
-    durs = {name: get_duration(path) for name, path in act_audios}
-    print("Audio durations:", {k: round(v, 2) for k, v in durs.items()})
 
     act_outputs = []
     act_starts = {}
+    audit_by_act = []
+    durs = {}
     cursor = 0.0
 
-    # --- ACT 01: HOOK (~45.20s + 0.8s pre-roll + 0.6s breath = 46.60s) ---
-    PRE_ROLL = 0.8
-    d1 = durs["01_Act1"] + PRE_ROLL + 0.6
-    act_starts["01_Act1"] = cursor + PRE_ROLL
-    c1 = []
-    p = os.path.join(WORK_DIR, "a1_01.mp4"); make_video_clip("S01_BlurryStreetHook.mp4", p, 0.0, 7.8, 0.20); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_02.mp4"); make_ken_burns("S01_BlurryStreetHook.jpg", 8.0, p, "zoom_in"); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_03.mp4"); make_ken_burns("S02_AgingWatchmaker.jpg", 12.0, p, "zoom_in"); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_04.mp4"); make_video_clip("S05_MonkReadingStone.mp4", p, 0.0, 7.8, 0.18); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_05.mp4"); make_ken_burns("S21_OpticalEvolutionTimeline.jpg", d1 - 35.6, p, "pan_right"); c1.append(p)
-    v1 = os.path.join(WORK_DIR, "act1_vis.mp4"); concat_clips(c1, v1, 0.20, 0.25)
-    o1 = os.path.join(WORK_DIR, "act1_final.mp4"); mix_voiceover(v1, act_audios[0][1], o1, voice_delay_ms=int(PRE_ROLL * 1000))
-    act_outputs.append(o1); cursor += get_duration(o1); print("  Done 01_Act1")
-
-    # --- ACT 02: READING STONES & ALHAZEN (~84.72s + 0.7s = 85.42s) ---
-    act_starts["02_Act2"] = cursor; d2 = durs["02_Act2"] + 0.7
-    c2 = []
-    p = os.path.join(WORK_DIR, "a2_01.mp4"); make_ken_burns("S03_RomanWaterGlobe.jpg", 14.0, p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_02.mp4"); make_video_clip("S04_CairoOpticsStudy.mp4", p, 0.0, 7.8, 0.20); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_03.mp4"); make_ken_burns("S04_CairoOpticsStudy.jpg", 14.0, p, "zoom_out"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_04.mp4"); make_video_clip("S05_MonkReadingStone.mp4", p, 0.0, 7.8, 0.20); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_05.mp4"); make_ken_burns("S05_MonkReadingStone.jpg", 13.0, p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_06.mp4"); make_ken_burns("S06_ReadingStonePainPoint.jpg", 14.0, p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_07.mp4"); make_ken_burns("S06_ReadingStonePainPoint.jpg", d2 - 70.6, p, "zoom_out"); c2.append(p)
-    v2 = os.path.join(WORK_DIR, "act2_vis.mp4"); concat_clips(c2, v2, 0.25, 0.25)
-    o2 = os.path.join(WORK_DIR, "act2_final.mp4"); mix_voiceover(v2, act_audios[1][1], o2)
-    act_outputs.append(o2); cursor += get_duration(o2); print("  Done 02_Act2")
-
-    # --- ACT 03: 1286 ITALIAN RIVET SPECTACLES (~88.08s + 0.7s = 88.78s) ---
-    act_starts["03_Act3"] = cursor; d3 = durs["03_Act3"] + 0.7
-    c3 = []
-    # S07 QA trim: 0.0-4.6s (cuts 5s+ spurious temple arms & candle)
-    p = os.path.join(WORK_DIR, "a3_01.mp4"); make_video_clip("S07_VeniceGlassWorkshop.mp4", p, 0.0, 4.6, 0.20); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_02.mp4"); make_ken_burns("S07_VeniceGlassWorkshop.jpg", 13.0, p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_03.mp4"); make_ken_burns("S08_RivetSpectaclesClose.jpg", 16.0, p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_04.mp4"); make_ken_burns("S08_RivetSpectaclesClose.jpg", 12.0, p, "zoom_out"); c3.append(p)
-    # S09 QA trim: 0.0-3.2s (cuts 3.5s+ impossible second bounce-up)
-    p = os.path.join(WORK_DIR, "a3_05.mp4"); make_video_clip("S09_PinchingNoseFall.mp4", p, 0.0, 3.2, 0.22); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_06.mp4"); make_ken_burns("S09_PinchingNoseFall.jpg", 14.0, p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_07.mp4"); make_ken_burns("S10_ConcaveVsConvex.jpg", d3 - 62.8, p, "pan_right"); c3.append(p)
-    v3 = os.path.join(WORK_DIR, "act3_vis.mp4"); concat_clips(c3, v3, 0.25, 0.25)
-    o3 = os.path.join(WORK_DIR, "act3_final.mp4"); mix_voiceover(v3, act_audios[2][1], o3)
-    act_outputs.append(o3); cursor += get_duration(o3); print("  Done 03_Act3")
-
-    # --- ACT 04: 1727 TEMPLE ARMS (~66.88s + 0.7s = 67.58s) ---
-    act_starts["04_Act4"] = cursor; d4 = durs["04_Act4"] + 0.7
-    c4 = []
-    p = os.path.join(WORK_DIR, "a4_01.mp4"); make_ken_burns("S11_AwkwardStrapsPinceNez.jpg", 15.0, p, "pan_right"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_02.mp4"); make_ken_burns("S11_AwkwardStrapsPinceNez.jpg", 10.0, p, "zoom_in"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_03.mp4"); make_video_clip("S12_LondonTempleArms.mp4", p, 0.0, 7.8, 0.20); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_04.mp4"); make_ken_burns("S12_LondonTempleArms.jpg", 14.0, p, "zoom_in"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_05.mp4"); make_ken_burns("S13_NewspaperCrowdGlasses.jpg", d4 - 46.8, p, "pan_left"); c4.append(p)
-    v4 = os.path.join(WORK_DIR, "act4_vis.mp4"); concat_clips(c4, v4, 0.25, 0.25)
-    o4 = os.path.join(WORK_DIR, "act4_final.mp4"); mix_voiceover(v4, act_audios[3][1], o4)
-    act_outputs.append(o4); cursor += get_duration(o4); print("  Done 04_Act4")
-
-    # --- ACT 05: 1784 BENJAMIN FRANKLIN BIFOCALS (~67.28s + 0.7s = 67.98s) ---
-    act_starts["05_Act5"] = cursor; d5 = durs["05_Act5"] + 0.7
-    c5 = []
-    p = os.path.join(WORK_DIR, "a5_01.mp4"); make_ken_burns("S14_ParisDinnerJuggling.jpg", 16.0, p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_02.mp4"); make_ken_burns("S14_ParisDinnerJuggling.jpg", 10.0, p, "pan_right"); c5.append(p)
-    # S15 QA trim: spotless 2K still + clean 5.6-7.8s tail (cuts 1.5-5.0s third hand)
-    p = os.path.join(WORK_DIR, "a5_03.mp4"); make_ken_burns("S15_SlicingLensesBifocal.jpg", 13.0, p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_04.mp4"); make_video_clip("S15_SlicingLensesBifocal.mp4", p, 5.6, 7.8, 0.18); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_05.mp4"); make_ken_burns("S16_BifocalPerspective.jpg", 14.0, p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_06.mp4"); make_ken_burns("S16_BifocalPerspective.jpg", d5 - 55.2, p, "zoom_out"); c5.append(p)
-    v5 = os.path.join(WORK_DIR, "act5_vis.mp4"); concat_clips(c5, v5, 0.25, 0.25)
-    o5 = os.path.join(WORK_DIR, "act5_final.mp4"); mix_voiceover(v5, act_audios[4][1], o5)
-    act_outputs.append(o5); cursor += get_duration(o5); print("  Done 05_Act5")
-
-    # --- ACT 06: 1888 GLASS CONTACTS, 1961 HYDROGEL & LASIK (~79.92s + 0.7s = 80.62s) ---
-    act_starts["06_Act6"] = cursor; d6 = durs["06_Act6"] + 0.7
-    c6 = []
-    # S17 QA trim: 0.0-1.8s + spotless 2K still (cuts 2.5s+ glass shell inflation)
-    p = os.path.join(WORK_DIR, "a6_01.mp4"); make_video_clip("S17_BlownGlassContact.mp4", p, 0.0, 1.8, 0.20); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_02.mp4"); make_ken_burns("S17_BlownGlassContact.jpg", 16.0, p, "zoom_in"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_03.mp4"); make_video_clip("S18_KitchenTableHydrogel.mp4", p, 0.0, 7.8, 0.22); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_04.mp4"); make_ken_burns("S18_KitchenTableHydrogel.jpg", 14.0, p, "zoom_out"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_05.mp4"); make_ken_burns("S19_SoftLensFingertip.jpg", 15.0, p, "zoom_in"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_06.mp4"); make_video_clip("S20_LasikLaserBeam.mp4", p, 0.0, 7.8, 0.20); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_07.mp4"); make_ken_burns("S20_LasikLaserBeam.jpg", d6 - 62.4, p, "zoom_out"); c6.append(p)
-    v6 = os.path.join(WORK_DIR, "act6_vis.mp4"); concat_clips(c6, v6, 0.25, 0.25)
-    o6 = os.path.join(WORK_DIR, "act6_final.mp4"); mix_voiceover(v6, act_audios[5][1], o6)
-    act_outputs.append(o6); cursor += get_duration(o6); print("  Done 06_Act6")
-
-    # --- ACT 07: THOUSAND-YEAR CHAIN + EP07 NAVIGATION TEASER (~71.52s + 2.5s outro = 74.02s) ---
-    act_starts["07_Act7"] = cursor; d7 = durs["07_Act7"] + 2.5
-    c7 = []
-    p = os.path.join(WORK_DIR, "a7_01.mp4"); make_ken_burns("S21_OpticalEvolutionTimeline.jpg", 18.0, p, "pan_right"); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_02.mp4"); make_video_clip("S01_BlurryStreetHook.mp4", p, 0.0, 7.8, 0.18); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_03.mp4"); make_ken_burns("S19_SoftLensFingertip.jpg", 16.0, p, "zoom_out"); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_04.mp4"); make_ken_burns("S21_OpticalEvolutionTimeline.jpg", 12.0, p, "pan_left"); c7.append(p)
-    p = os.path.join(WORK_DIR, "a7_05.mp4"); make_ken_burns("S22_EP07NavigationTeaser.jpg", d7 - 53.8, p, "zoom_in"); c7.append(p)
-    v7 = os.path.join(WORK_DIR, "act7_vis.mp4"); concat_clips(c7, v7, 0.25, 0.65)
-    o7 = os.path.join(WORK_DIR, "act7_final.mp4"); mix_voiceover(v7, act_audios[6][1], o7)
-    act_outputs.append(o7); cursor += get_duration(o7); print("  Done 07_Act7")
+    for act_key, base_name, pre_roll, post_pad, f_in, f_out, segments in ACT_PLANS:
+        mp3_path = os.path.join(AUD_DIR, f"{base_name}.mp3")
+        timings_path = os.path.join(AUD_DIR, f"{base_name}.timings.json")
+        durs[act_key] = get_duration(mp3_path)
+        act_starts[act_key] = cursor + pre_roll
+        resolved_clips, rows, _ = resolve_sentence_spans(timings_path, segments, pre_roll=pre_roll, post_pad=post_pad)
+        c_list = []
+        for idx, c in enumerate(resolved_clips):
+            out_c = os.path.join(WORK_DIR, f"{act_key}_{idx:02d}.mp4")
+            if c["type"] == "video":
+                make_video_clip(c["src"], out_c, c["start"], c["end"], c.get("sfx_vol", 0.20))
+            else:
+                make_ken_burns(c["src"], c["duration"], out_c, c.get("mode", "zoom_in"))
+            c_list.append(out_c)
+        vis_mp4 = os.path.join(WORK_DIR, f"{act_key}_vis.mp4")
+        concat_clips(c_list, vis_mp4, fade_in=f_in, fade_out=f_out)
+        fin_act = os.path.join(WORK_DIR, f"{act_key}_final.mp4")
+        mix_voiceover(vis_mp4, mp3_path, fin_act, voice_delay_ms=int(pre_roll * 1000))
+        act_outputs.append(fin_act)
+        audit_by_act.append((act_key, rows))
+        cursor += get_duration(fin_act)
+        print(f"  Done {act_key} (total cursor={cursor:.2f}s)")
 
     final_mp4 = os.path.join(OUT_DIR, "EP06_BeforeGlasses_EN_1080p.mp4")
     list_file = os.path.join(WORK_DIR, "all_acts.txt")
@@ -307,6 +336,7 @@ def build_long_form():
         final_mp4
     ])
     print("==> Long-Form DONE:", final_mp4, f"({get_duration(final_mp4):.2f}s)")
+    write_av_sync_audit(audit_by_act, act_starts, os.path.join(OUT_DIR, "EP06_AV_Sync_Audit.txt"))
     return act_starts, durs
 
 
@@ -566,25 +596,34 @@ def build_srt(act_starts, durs):
         ],
     }
     srt_path = os.path.join(OUT_DIR, "EP06_BeforeGlasses_EN.srt")
+    act_file_map = [
+        ("01_Act1", "01_Act1_Hook.timings.json"),
+        ("02_Act2", "02_Act2_ReadingStones.timings.json"),
+        ("03_Act3", "03_Act3_RivetSpectacles.timings.json"),
+        ("04_Act4", "04_Act4_TempleArms.timings.json"),
+        ("05_Act5", "05_Act5_Bifocals.timings.json"),
+        ("06_Act6", "06_Act6_ContactsAndLasik.timings.json"),
+        ("07_Act7", "07_Act7_ModernAndTeaser.timings.json"),
+    ]
     idx = 1
     with open(srt_path, "w", encoding="utf-8") as f:
-        for act_name, lines in scripts.items():
+        for act_name, fname in act_file_map:
             start_t = act_starts[act_name]
-            act_d = durs[act_name]
-            total_chars = sum(len(x) for x in lines)
-            cur = start_t
-            for line in lines:
-                seg_d = act_d * (len(line) / total_chars)
-                f.write(f"{idx}\n{fmt_srt_time(cur)} --> {fmt_srt_time(cur + seg_d - 0.05)}\n{line}\n\n")
-                cur += seg_d
+            tdata = json.load(open(os.path.join(AUD_DIR, fname), "r", encoding="utf-8"))
+            for item in tdata["lines"]:
+                st = start_t + item["start"]
+                ed = start_t + item["end"]
+                f.write(f"{idx}\n{fmt_srt_time(st)} --> {fmt_srt_time(ed)}\n{item['text']}\n\n")
                 idx += 1
-    print("==> SRT DONE:", srt_path)
+    print(f"==> Exact-Timing SRT DONE ({idx - 1} entries):", srt_path)
 
 
 if __name__ == "__main__":
+    import sys
     act_starts, durs = build_long_form()
     print("ACT_STARTS_JSON:", json.dumps({k: round(v, 2) for k, v in act_starts.items()}))
     build_srt(act_starts, durs)
-    build_shorts_with_subs()
+    if "--long-only" not in sys.argv:
+        build_shorts_with_subs()
     shutil.rmtree(WORK_DIR, ignore_errors=True)
     print("ALL EP06 DONE! Outputs in:", OUT_DIR)

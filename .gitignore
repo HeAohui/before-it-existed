@@ -20,6 +20,7 @@
 
 # Ignore temp build folders & macOS metadata
 .DS_Store
+.whisper_models/
 _build_tmp/
 _shorts_subs/
 __pycache__/
