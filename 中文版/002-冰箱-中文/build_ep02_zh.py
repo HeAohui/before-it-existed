@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-EP02 Chinese Edition Automated Video Assembly Pipeline (Python + FFmpeg)
-- Reuses 100% of English master visuals (002-冰箱-英文) with zero duplication
+EP02 Chinese Edition Automated Video Assembly Pipeline (Sentence-Bound 0.00s AV Sync!)
+- Uses scripts/timeline_sync.py to lock EVERY shot boundary to exact sentence timestamps
+  in `.timings.json` (0.00s drift between narration, subtitles, and visuals).
 - Preserves all 4 English QA trims (S01 0-2.8s, S13 0-5.8s, S15 0-4.8s, S20 0-4.2s)
-- Integrates 2 Chinese parallel gouache illustrations (CN01 Warring States Bronze Ice Vessel, CN02 Ming/Qing Wooden Ice Chest)
-- Uses exact per-sentence physical timings (.timings.json) for 0.000s-drift Chinese SRT
 - Outputs:
   1. EP02_BeforeRefrigerators_ZH_1080p.mp4 (1080p 24fps, -14 LUFS)
   2. EP02_BeforeRefrigerators_ZH.srt (0-drift Chinese SRT)
-  3. 小红书9图/ (Curated 9-image gouache carousel pack)
+  3. EP02_AV_Sync_Audit.txt (Layer 6 Audio-Visual Sync QA report)
 """
 
 import json
@@ -16,6 +15,10 @@ import os
 import re
 import shutil
 import subprocess
+import sys
+
+sys.path.insert(0, "/Users/hectorhe/万物进化/scripts")
+from timeline_sync import resolve_sentence_spans, write_av_sync_audit
 
 EN_BASE = "/Users/hectorhe/万物进化/002-冰箱-英文"
 EN_IMG_DIR = os.path.join(EN_BASE, "素材-水粉图")
@@ -55,7 +58,7 @@ def resolve_img(img_name):
 
 
 def make_ken_burns(img_name, duration, out_path, mode="zoom_in", base_scale=1.0):
-    duration = max(1.0, float(duration))
+    duration = max(0.5, float(duration))
     img_path = resolve_img(img_name)
     frames = max(1, int(round(duration * FPS)))
     pre_w, pre_h = 3840, 2160
@@ -179,147 +182,178 @@ def normalize_loudness(in_mp4, out_mp4, target_i=-14.0, target_tp=-1.0, target_l
     ])
 
 
-def allocate_durations(total_dur, fixed_durs, flex_weights):
-    rem = max(len(flex_weights) * 1.5, total_dur - sum(fixed_durs))
-    w_sum = sum(flex_weights)
-    return [rem * (w / w_sum) for w in flex_weights]
+def render_act_from_plan(act_key, base_name, segments, pre_roll=0.0, post_pad=0.0, fade_in=0.25, fade_out=0.25):
+    timings_path = os.path.join(AUD_DIR, f"{base_name}.timings.json")
+    mp3_path = os.path.join(AUD_DIR, f"{base_name}.mp3")
+    resolved_clips, audit_rows, _ = resolve_sentence_spans(
+        timings_path, segments, pre_roll=pre_roll, post_pad=post_pad
+    )
+    clip_paths = []
+    for idx, c in enumerate(resolved_clips):
+        out_c = os.path.join(WORK_DIR, f"{act_key}_{idx:02d}.mp4")
+        if c["type"] == "video":
+            make_video_clip(c["src"], out_c, c["start"], c["end"], c.get("sfx_vol", 0.22))
+        else:
+            make_ken_burns(c["src"], c["duration"], out_c, c.get("mode", "zoom_in"))
+        clip_paths.append(out_c)
+
+    vis_mp4 = os.path.join(WORK_DIR, f"{act_key}_vis.mp4")
+    concat_clips(clip_paths, vis_mp4, fade_in=fade_in, fade_out=fade_out)
+    final_act = os.path.join(WORK_DIR, f"{act_key}_final.mp4")
+    mix_voiceover(vis_mp4, mp3_path, final_act, voice_delay_ms=int(pre_roll * 1000))
+    return final_act, audit_rows
 
 
 def build_long_form():
-    print("==> Building EP02 Chinese Long-Form 1080p Video...")
+    print("==> Building EP02 Chinese Long-Form (0.00s Sentence-Bound AV Sync)...")
     os.makedirs(WORK_DIR, exist_ok=True)
     os.makedirs(OUT_DIR, exist_ok=True)
 
-    act_audios = [
-        ("00_Hook", os.path.join(AUD_DIR, "00_Hook.mp3")),
-        ("01_Act1", os.path.join(AUD_DIR, "01_Act1_Preservation.mp3")),
-        ("02_Act2", os.path.join(AUD_DIR, "02_Act2_Yakhchal_China.mp3")),
-        ("03_Act3", os.path.join(AUD_DIR, "03_Act3_IceKing.mp3")),
-        ("04_Act4", os.path.join(AUD_DIR, "04_Act4_Icebox_China.mp3")),
-        ("05_Act5", os.path.join(AUD_DIR, "05_Act5_DeadlyFridge_Freon.mp3")),
-        ("06_Act6", os.path.join(AUD_DIR, "06_Act6_ModernWorld.mp3")),
+    ACT_PLANS = [
+        ("00_Hook", "00_Hook", 0.8, 0.2, 0.15, 0.25, [
+            {"lines": (0, 1), "label": "深夜打开冰箱冷气", "clips": [
+                {"type": "video", "src": "S01_MidnightFridge.mp4", "start": 0.0, "end": 2.8, "sfx_vol": 0.35},
+                {"type": "image", "src": "S01_MidnightFridge.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 3), "label": "寒冷只属于冬天食物腐败", "clips": [
+                {"type": "image", "src": "S02_SummerSpoilage.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (4, 5), "label": "40度沙漠怎么造冰", "clips": [
+                {"type": "image", "src": "S05_YakhchalWide.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (6, 6), "label": "波斯冰窖与战国青铜冰箱", "clips": [
+                {"type": "video", "src": "S06_YakhchalCutaway.mp4", "start": 0.0, "end": 4.2, "sfx_vol": 0.18},
+                {"type": "image", "src": "CN01_ChineseBronzeIceBox.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (7, 7), "label": "锯末包180吨冰跨赤道运到印度", "clips": [
+                {"type": "video", "src": "S10_IceShipCutaway.mp4", "start": 0.0, "end": 5.5, "sfx_vol": 0.18},
+                {"type": "image", "src": "S10_IceShipCutaway.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (8, 8), "label": "早期毒气电冰箱", "clips": [
+                {"type": "video", "src": "S15_MonitorTopLeak.mp4", "start": 0.0, "end": 3.5, "sfx_vol": 0.20},
+                {"type": "image", "src": "S15_MonitorTopLeak.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (9, 9), "label": "制冷进化史全景", "clips": [
+                {"type": "image", "src": "S21_CoolingPanorama.jpg", "mode": "pan_right"},
+            ]},
+        ]),
+        ("01_Act1", "01_Act1_Preservation", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 1), "label": "盐腌风干熏烤榨干水分", "clips": [
+                {"type": "image", "src": "S03_SmokehouseSalt.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 2), "label": "地下菜窖借大地微凉", "clips": [
+                {"type": "image", "src": "S04_RootCellar.jpg", "mode": "zoom_in_left"},
+            ]},
+            {"lines": (3, 4), "label": "土办法代价牛奶果蔬留不住", "clips": [
+                {"type": "image", "src": "S02_SummerSpoilage.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (5, 6), "label": "盛夏地窖闷热想抓住冬天", "clips": [
+                {"type": "image", "src": "S04_RootCellar.jpg", "mode": "pan_right"},
+            ]},
+        ]),
+        ("02_Act2", "02_Act2_Yakhchal_China", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 2), "label": "古波斯沙漠锥形波斯冰窖", "clips": [
+                {"type": "image", "src": "S05_YakhchalWide.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (3, 6), "label": "遮阳墙坎儿井与夜空辐射制冷", "clips": [
+                {"type": "image", "src": "S06_YakhchalCutaway.jpg", "mode": "zoom_in_left", "weight": 1.0},
+                {"type": "video", "src": "S06_YakhchalCutaway.mp4", "start": 0.0, "end": 8.0, "sfx_vol": 0.22},
+                {"type": "image", "src": "S06_YakhchalCutaway.jpg", "mode": "zoom_in_right", "weight": 1.0},
+            ]},
+            {"lines": (7, 8), "label": "清晨铲冰入窖与两米厚隔热砂浆", "clips": [
+                {"type": "image", "src": "S07_PersianIceHarvest.jpg", "mode": "pan_right"},
+            ]},
+            {"lines": (9, 12), "label": "中国西周凌阴与战国曾侯乙铜冰鉴", "clips": [
+                {"type": "image", "src": "CN01_ChineseBronzeIceBox.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "image", "src": "CN01_ChineseBronzeIceBox.jpg", "mode": "zoom_in_right", "weight": 1.0},
+            ]},
+            {"lines": (13, 15), "label": "潮湿港口城市无法辐射结冰", "clips": [
+                {"type": "image", "src": "S08_HumidPort.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
+        ("03_Act3", "03_Act3_IceKing", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 2), "label": "1806年锯波士顿湖冰初战破产", "clips": [
+                {"type": "image", "src": "S09_IceHarvestPond.jpg", "mode": "zoom_in"},
+                {"type": "video", "src": "S09_IceHarvestPond.mp4", "start": 0.0, "end": 8.0, "sfx_vol": 0.22},
+            ]},
+            {"lines": (3, 6), "label": "发现免费锯末1833年跨赤道运冰", "clips": [
+                {"type": "image", "src": "S10_IceShipCutaway.jpg", "mode": "zoom_in_left", "weight": 1.1},
+                {"type": "video", "src": "S10_IceShipCutaway.mp4", "start": 0.0, "end": 8.0, "sfx_vol": 0.22},
+                {"type": "image", "src": "S10_IceShipCutaway.jpg", "mode": "zoom_in_right", "weight": 1.0},
+            ]},
+            {"lines": (7, 8), "label": "加尔各答开舱封神冰王", "clips": [
+                {"type": "image", "src": "S11_CalcuttaIce.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (9, 11), "label": "暖冬断货与工业河水污染", "clips": [
+                {"type": "image", "src": "S12_PollutedRiver.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
+        ("04_Act4", "04_Act4_Icebox_China", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 1), "label": "家用木质冰盒原理", "clips": [
+                {"type": "image", "src": "S13_IcemanIcebox.jpg", "mode": "zoom_in"},
+            ]},
+            {"lines": (2, 3), "label": "中国明清柏木冰柜天然空调", "clips": [
+                {"type": "image", "src": "CN02_QingWoodenIceChest.jpg", "mode": "zoom_in", "weight": 1.0},
+                {"type": "image", "src": "CN02_QingWoodenIceChest.jpg", "mode": "pan_right", "weight": 1.0},
+            ]},
+            {"lines": (4, 5), "label": "欧美窗台挂牌与送冰工扛冰上楼", "clips": [
+                {"type": "video", "src": "S13_IcemanIcebox.mp4", "start": 0.0, "end": 5.8, "sfx_vol": 0.15},
+                {"type": "image", "src": "S13_IcemanIcebox.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (6, 9), "label": "柜底接水盘水漫厨房与细菌温床", "clips": [
+                {"type": "video", "src": "S14_DripPan.mp4", "start": 0.0, "end": 8.0, "sfx_vol": 0.24},
+                {"type": "image", "src": "S14_DripPan.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
+        ("05_Act5", "05_Act5_DeadlyFridge_Freon", 0.0, 0.2, 0.25, 0.25, [
+            {"lines": (0, 6), "label": "1927顶帽式电冰箱与深夜毒气泄漏", "clips": [
+                {"type": "image", "src": "S15_MonitorTopLeak.jpg", "mode": "zoom_in", "weight": 1.1},
+                {"type": "video", "src": "S15_MonitorTopLeak.mp4", "start": 0.0, "end": 4.8, "sfx_vol": 0.22},
+                {"type": "image", "src": "S15_MonitorTopLeak.jpg", "mode": "zoom_out", "weight": 1.2},
+            ]},
+            {"lines": (7, 8), "label": "1928米基利发明氟利昂当众吸气吹蜡烛", "clips": [
+                {"type": "image", "src": "S16_MidgleyFreonStage.jpg", "mode": "zoom_in_right"},
+                {"type": "video", "src": "S16_MidgleyFreonStage.mp4", "start": 0.0, "end": 8.0, "sfx_vol": 0.22},
+            ]},
+            {"lines": (9, 9), "label": "电冰箱占领全球厨房", "clips": [
+                {"type": "image", "src": "S17_1950sKitchen.jpg", "mode": "pan_right"},
+            ]},
+            {"lines": (10, 13), "label": "40年后南极臭氧层巨洞危机", "clips": [
+                {"type": "image", "src": "S18_OzoneHole.jpg", "mode": "zoom_in", "weight": 1.0},
+                {"type": "video", "src": "S18_OzoneHole.mp4", "start": 0.0, "end": 8.0, "sfx_vol": 0.20},
+                {"type": "image", "src": "S18_OzoneHole.jpg", "mode": "zoom_out", "weight": 1.0},
+            ]},
+            {"lines": (14, 14), "label": "1987签署蒙特利尔议定书", "clips": [
+                {"type": "image", "src": "S19_MontrealProtocol.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
+        ("06_Act6", "06_Act6_ModernWorld", 0.0, 3.0, 0.25, 1.40, [
+            {"lines": (0, 1), "label": "现代环保电冰箱", "clips": [
+                {"type": "video", "src": "S20_ModernEcoFridge.mp4", "start": 0.0, "end": 4.2, "sfx_vol": 0.20},
+                {"type": "image", "src": "S20_ModernEcoFridge.jpg", "mode": "zoom_out"},
+            ]},
+            {"lines": (2, 6), "label": "制冷撑起超级大都市与千年全景", "clips": [
+                {"type": "image", "src": "S21_CoolingPanorama.jpg", "mode": "pan_right", "weight": 1.1},
+                {"type": "image", "src": "S21_CoolingPanorama.jpg", "mode": "zoom_out", "weight": 1.0},
+            ]},
+            {"lines": (7, 8), "label": "关注引导与下期镜子进化史预告", "clips": [
+                {"type": "image", "src": "S22_MirrorTeaserEP03.jpg", "mode": "zoom_in"},
+            ]},
+        ]),
     ]
-    durs = {name: get_duration(path) for name, path in act_audios}
-    print("EP02 Chinese Audio durations:", {k: round(v, 2) for k, v in durs.items()})
 
     act_outputs = []
     act_starts = {}
+    audit_by_act = []
     cursor = 0.0
 
-    # --- ACT 00: HOOK (0.8s cool fridge hum pre-roll) ---
-    PRE_ROLL = 0.8
-    d0 = durs["00_Hook"] + PRE_ROLL
-    act_starts["00_Hook"] = cursor + PRE_ROLL
-    # Fixed videos: S01(2.8) + S06(5.5) + S10(5.5) + S15(4.8) = 18.6s
-    f0 = allocate_durations(d0, [2.8, 5.5, 5.5, 4.8], [1.1, 1.5, 1.1, 1.1, 1.2])
-    c0 = []
-    p = os.path.join(WORK_DIR, "a0_01.mp4"); make_video_clip("S01_MidnightFridge.mp4", p, 0.0, 2.8, 0.35); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_02.mp4"); make_ken_burns("S01_MidnightFridge.jpg", f0[0], p, "zoom_in"); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_03.mp4"); make_ken_burns("S02_SummerSpoilage.jpg", f0[1], p, "zoom_in"); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_04.mp4"); make_ken_burns("S05_YakhchalWide.jpg", f0[2], p, "zoom_in"); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_05.mp4"); make_video_clip("S06_YakhchalCutaway.mp4", p, 0.0, 5.5, 0.18); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_06cn.mp4"); make_ken_burns("CN01_ChineseBronzeIceBox.jpg", f0[3], p, "zoom_in"); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_07.mp4"); make_video_clip("S10_IceShipCutaway.mp4", p, 0.0, 5.5, 0.18); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_08.mp4"); make_video_clip("S15_MonitorTopLeak.mp4", p, 0.0, 4.8, 0.20); c0.append(p)
-    p = os.path.join(WORK_DIR, "a0_09.mp4"); make_ken_burns("S21_CoolingPanorama.jpg", f0[4], p, "pan_right"); c0.append(p)
-    v0 = os.path.join(WORK_DIR, "act0_vis.mp4"); concat_clips(c0, v0, 0.15, 0.25)
-    o0 = os.path.join(WORK_DIR, "act0_final.mp4"); mix_voiceover(v0, act_audios[0][1], o0, int(PRE_ROLL * 1000))
-    act_outputs.append(o0); cursor += get_duration(o0); print("  Done 00_Hook")
-
-    # --- ACT 01: PRESERVATION ---
-    act_starts["01_Act1"] = cursor; d1 = durs["01_Act1"]
-    f1 = allocate_durations(d1, [], [1.3, 1.2, 1.2, 1.1])
-    c1 = []
-    p = os.path.join(WORK_DIR, "a1_01.mp4"); make_ken_burns("S03_SmokehouseSalt.jpg", f1[0], p, "zoom_in"); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_02.mp4"); make_ken_burns("S04_RootCellar.jpg", f1[1], p, "zoom_in_left"); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_03.mp4"); make_ken_burns("S02_SummerSpoilage.jpg", f1[2], p, "zoom_out"); c1.append(p)
-    p = os.path.join(WORK_DIR, "a1_04.mp4"); make_ken_burns("S04_RootCellar.jpg", f1[3], p, "pan_right"); c1.append(p)
-    v1 = os.path.join(WORK_DIR, "act1_vis.mp4"); concat_clips(c1, v1, 0.25, 0.25)
-    o1 = os.path.join(WORK_DIR, "act1_final.mp4"); mix_voiceover(v1, act_audios[1][1], o1)
-    act_outputs.append(o1); cursor += get_duration(o1); print("  Done 01_Act1")
-
-    # --- ACT 02: PERSIAN YAKHCHAL + CHINESE BRONZE ICE VESSEL (CN01) ---
-    act_starts["02_Act2"] = cursor; d2 = durs["02_Act2"]
-    f2 = allocate_durations(d2, [8.0], [1.2, 1.3, 1.1, 1.2, 1.4, 1.3, 1.3])
-    c2 = []
-    p = os.path.join(WORK_DIR, "a2_01.mp4"); make_ken_burns("S05_YakhchalWide.jpg", f2[0], p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_02.mp4"); make_ken_burns("S06_YakhchalCutaway.jpg", f2[1], p, "zoom_in_left"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_03.mp4"); make_video_clip("S06_YakhchalCutaway.mp4", p, 0.0, 8.0, 0.22); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_04.mp4"); make_ken_burns("S06_YakhchalCutaway.jpg", f2[2], p, "zoom_in_right"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_05.mp4"); make_ken_burns("S07_PersianIceHarvest.jpg", f2[3], p, "pan_right"); c2.append(p)
-    # Chinese parallel: Warring States Bronze Ice Vessel (Zeng Hou Yi Bingjian)
-    p = os.path.join(WORK_DIR, "a2_06cn.mp4"); make_ken_burns("CN01_ChineseBronzeIceBox.jpg", f2[4], p, "zoom_in"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_07cn.mp4"); make_ken_burns("CN01_ChineseBronzeIceBox.jpg", f2[5], p, "zoom_in_right"); c2.append(p)
-    p = os.path.join(WORK_DIR, "a2_08.mp4"); make_ken_burns("S08_HumidPort.jpg", f2[6], p, "zoom_in"); c2.append(p)
-    v2 = os.path.join(WORK_DIR, "act2_vis.mp4"); concat_clips(c2, v2, 0.25, 0.25)
-    o2 = os.path.join(WORK_DIR, "act2_final.mp4"); mix_voiceover(v2, act_audios[2][1], o2)
-    act_outputs.append(o2); cursor += get_duration(o2); print("  Done 02_Act2")
-
-    # --- ACT 03: ICE KING ---
-    act_starts["03_Act3"] = cursor; d3 = durs["03_Act3"]
-    f3 = allocate_durations(d3, [8.0, 8.0], [1.1, 1.3, 1.3, 1.0, 1.4])
-    c3 = []
-    p = os.path.join(WORK_DIR, "a3_01.mp4"); make_ken_burns("S09_IceHarvestPond.jpg", f3[0], p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_02.mp4"); make_video_clip("S09_IceHarvestPond.mp4", p, 0.0, 8.0, 0.22); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_03.mp4"); make_ken_burns("S10_IceShipCutaway.jpg", f3[1], p, "zoom_in_left"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_04.mp4"); make_video_clip("S10_IceShipCutaway.mp4", p, 0.0, 8.0, 0.22); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_05.mp4"); make_ken_burns("S11_CalcuttaIce.jpg", f3[2], p, "zoom_in"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_06.mp4"); make_ken_burns("S11_CalcuttaIce.jpg", f3[3], p, "pan_right"); c3.append(p)
-    p = os.path.join(WORK_DIR, "a3_07.mp4"); make_ken_burns("S12_PollutedRiver.jpg", f3[4], p, "zoom_in"); c3.append(p)
-    v3 = os.path.join(WORK_DIR, "act3_vis.mp4"); concat_clips(c3, v3, 0.25, 0.25)
-    o3 = os.path.join(WORK_DIR, "act3_final.mp4"); mix_voiceover(v3, act_audios[3][1], o3)
-    act_outputs.append(o3); cursor += get_duration(o3); print("  Done 03_Act3")
-
-    # --- ACT 04: ICEBOX + MING/QING WOODEN ICE CHEST (CN02) ---
-    act_starts["04_Act4"] = cursor; d4 = durs["04_Act4"]
-    # Fixed videos: S13(5.8) + S14(8.0) = 13.8s
-    f4 = allocate_durations(d4, [5.8, 8.0], [1.1, 1.3, 1.2, 1.0, 1.4])
-    c4 = []
-    p = os.path.join(WORK_DIR, "a4_01.mp4"); make_ken_burns("S13_IcemanIcebox.jpg", f4[0], p, "zoom_in"); c4.append(p)
-    # Chinese parallel: Ming/Qing Cypress Wooden Ice Chest
-    p = os.path.join(WORK_DIR, "a4_02cn.mp4"); make_ken_burns("CN02_QingWoodenIceChest.jpg", f4[1], p, "zoom_in"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_03cn.mp4"); make_ken_burns("CN02_QingWoodenIceChest.jpg", f4[2], p, "pan_right"); c4.append(p)
-    # S13 FIXED: 0.0-5.8s ONLY
-    p = os.path.join(WORK_DIR, "a4_04.mp4"); make_video_clip("S13_IcemanIcebox.mp4", p, 0.0, 5.8, 0.15); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_05.mp4"); make_ken_burns("S13_IcemanIcebox.jpg", f4[3], p, "zoom_out"); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_06.mp4"); make_video_clip("S14_DripPan.mp4", p, 0.0, 8.0, 0.24); c4.append(p)
-    p = os.path.join(WORK_DIR, "a4_07.mp4"); make_ken_burns("S14_DripPan.jpg", f4[4], p, "zoom_in"); c4.append(p)
-    v4 = os.path.join(WORK_DIR, "act4_vis.mp4"); concat_clips(c4, v4, 0.25, 0.25)
-    o4 = os.path.join(WORK_DIR, "act4_final.mp4"); mix_voiceover(v4, act_audios[4][1], o4)
-    act_outputs.append(o4); cursor += get_duration(o4); print("  Done 04_Act4")
-
-    # --- ACT 05: DEADLY FRIDGES & FREON ---
-    act_starts["05_Act5"] = cursor; d5 = durs["05_Act5"]
-    # Fixed videos: S15(4.8) + S16(8.0) + S18(8.0) = 20.8s
-    f5 = allocate_durations(d5, [4.8, 8.0, 8.0], [1.2, 1.2, 1.1, 1.2, 1.2, 1.5])
-    c5 = []
-    p = os.path.join(WORK_DIR, "a5_01.mp4"); make_ken_burns("S15_MonitorTopLeak.jpg", f5[0], p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_02.mp4"); make_video_clip("S15_MonitorTopLeak.mp4", p, 0.0, 4.8, 0.22); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_03.mp4"); make_ken_burns("S15_MonitorTopLeak.jpg", f5[1], p, "zoom_out"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_04.mp4"); make_ken_burns("S16_MidgleyFreonStage.jpg", f5[2], p, "zoom_in_right"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_05.mp4"); make_video_clip("S16_MidgleyFreonStage.mp4", p, 0.0, 8.0, 0.22); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_06.mp4"); make_ken_burns("S17_1950sKitchen.jpg", f5[3], p, "pan_right"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_07.mp4"); make_ken_burns("S18_OzoneHole.jpg", f5[4], p, "zoom_in"); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_08.mp4"); make_video_clip("S18_OzoneHole.mp4", p, 0.0, 8.0, 0.20); c5.append(p)
-    p = os.path.join(WORK_DIR, "a5_09.mp4"); make_ken_burns("S19_MontrealProtocol.jpg", f5[5], p, "zoom_in"); c5.append(p)
-    v5 = os.path.join(WORK_DIR, "act5_vis.mp4"); concat_clips(c5, v5, 0.25, 0.25)
-    o5 = os.path.join(WORK_DIR, "act5_final.mp4"); mix_voiceover(v5, act_audios[5][1], o5)
-    act_outputs.append(o5); cursor += get_duration(o5); print("  Done 05_Act5")
-
-    # --- ACT 06: MODERN WORLD + EP03 MIRROR TEASER ---
-    act_starts["06_Act6"] = cursor; d6 = durs["06_Act6"]
-    END_PAD = 3.5
-    f6 = allocate_durations(d6 + END_PAD, [4.2], [1.0, 1.3, 1.3, 1.5])
-    c6 = []
-    # S20 FIXED: 0.0-4.2s ONLY
-    p = os.path.join(WORK_DIR, "a6_01.mp4"); make_video_clip("S20_ModernEcoFridge.mp4", p, 0.0, 4.2, 0.20); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_02.mp4"); make_ken_burns("S20_ModernEcoFridge.jpg", f6[0], p, "zoom_out"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_03.mp4"); make_ken_burns("S21_CoolingPanorama.jpg", f6[1], p, "pan_right"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_04.mp4"); make_ken_burns("S21_CoolingPanorama.jpg", f6[2], p, "zoom_out"); c6.append(p)
-    p = os.path.join(WORK_DIR, "a6_05.mp4"); make_ken_burns("S22_MirrorTeaserEP03.jpg", f6[3], p, "zoom_in"); c6.append(p)
-    v6 = os.path.join(WORK_DIR, "act6_vis.mp4"); concat_clips(c6, v6, 0.25, 1.50)
-    o6 = os.path.join(WORK_DIR, "act6_final.mp4"); mix_voiceover(v6, act_audios[6][1], o6)
-    act_outputs.append(o6); cursor += get_duration(o6); print("  Done 06_Act6")
+    for act_key, base_name, pre_roll, post_pad, f_in, f_out, segments in ACT_PLANS:
+        act_starts[act_key] = cursor + pre_roll
+        out_mp4, rows = render_act_from_plan(act_key, base_name, segments, pre_roll, post_pad, f_in, f_out)
+        act_outputs.append(out_mp4)
+        audit_by_act.append((act_key, rows))
+        cursor += get_duration(out_mp4)
+        print(f"  Done {act_key} (total cursor={cursor:.2f}s)")
 
     raw_final_mp4 = os.path.join(WORK_DIR, "EP02_ZH_raw.mp4")
     final_mp4 = os.path.join(OUT_DIR, "EP02_BeforeRefrigerators_ZH_1080p.mp4")
@@ -331,6 +365,7 @@ def build_long_form():
     normalize_loudness(raw_final_mp4, final_mp4)
     print("==> EP02 Chinese Long-Form DONE:", final_mp4, f"({get_duration(final_mp4):.2f}s)")
     print("ACT_STARTS_JSON:", json.dumps({k: round(v, 2) for k, v in act_starts.items()}))
+    write_av_sync_audit(audit_by_act, act_starts, os.path.join(OUT_DIR, "EP02_AV_Sync_Audit.txt"))
     return act_starts
 
 
@@ -367,30 +402,8 @@ def build_exact_srt(act_starts):
     print(f"==> EP02 Exact-Timing Chinese SRT DONE ({idx - 1} entries):", srt_path)
 
 
-def pack_xiaohongshu_images():
-    xhs_dir = os.path.join(OUT_DIR, "小红书9图")
-    os.makedirs(xhs_dir, exist_ok=True)
-    picks = [
-        ("01_封面_沙漠波斯冰窖.jpg", "S05_YakhchalWide.jpg"),
-        ("02_波斯冰窖物理剖面.jpg", "S06_YakhchalCutaway.jpg"),
-        ("03_战国曾侯乙铜冰鉴.jpg", "CN01_ChineseBronzeIceBox.jpg"),
-        ("04_1806冬日锯湖冰.jpg", "S09_IceHarvestPond.jpg"),
-        ("05_1833锯末跨洋运冰船.jpg", "S10_IceShipCutaway.jpg"),
-        ("06_明清柏木冰柜.jpg", "CN02_QingWoodenIceChest.jpg"),
-        ("07_19世纪欧美送冰工.jpg", "S13_IcemanIcebox.jpg"),
-        ("08_1927毒气电冰箱.jpg", "S15_MonitorTopLeak.jpg"),
-        ("09_氟利昂与南极臭氧洞.jpg", "S18_OzoneHole.jpg"),
-    ]
-    for dst_name, src_name in picks:
-        src = resolve_img(src_name)
-        if os.path.exists(src):
-            shutil.copy2(src, os.path.join(xhs_dir, dst_name))
-    print("==> Xiaohongshu 9-image pack DONE:", xhs_dir)
-
-
 if __name__ == "__main__":
     act_starts = build_long_form()
     build_exact_srt(act_starts)
-    pack_xiaohongshu_images()
     shutil.rmtree(WORK_DIR, ignore_errors=True)
-    print("ALL EP02 CHINESE BASE OUTPUTS DONE! Dir:", OUT_DIR)
+    print("ALL EP02 CHINESE SENTENCE-SYNCED OUTPUTS DONE! Dir:", OUT_DIR)
