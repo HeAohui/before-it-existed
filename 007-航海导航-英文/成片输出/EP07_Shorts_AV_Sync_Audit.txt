@@ -1,0 +1,18 @@
+# Layer 6 Audio-Visual Sync Audit Report (0.00s Sentence-Bound Timeline)
+
+
+## EP07_Shorts (Act Start: 0.00s)
+  [00:00 -> 00:10 | 10.46s] (1707 Scilly shipwreck 1500 sailors) [S11_ScillyShipwreck1707.mp4, S11_ScillyShipwreck1707.jpg]
+      台词(L0..1): In 1707, four British warships smashed onto rocks in thick fog— / killing nearly 1,500 sailors in a single night.
+  [00:10 -> 00:16 |  5.71s] (Nobody could measure east from west) [S06_CompassPainPoint.jpg]
+      台词(L2..2): Why? Nobody on Earth could measure east from west at sea.
+  [00:16 -> 00:24 |  8.61s] (1714 Parliament £20,000 Longitude Prize) [S12_LongitudePrizeHall.jpg]
+      台词(L3..3): Parliament offered £20,000—tens of millions today—for longitude.
+  [00:24 -> 00:33 |  9.19s] (Astronomers vs village carpenter with ticking clock) [S15_HarrisonH1Workshop.jpg]
+      台词(L4..5): Astronomers swore only the moon could solve it. Then a village carpenter / claimed he could beat them all... with a ticking clock.
+  [00:33 -> 00:37 |  3.35s] (Every pendulum clock broke on a rolling ship) [S14_PendulumClockBroken.mp4, S14_PendulumClockBroken.jpg]
+      台词(L6..6): Every pendulum clock on Earth broke on a rolling ship.
+  [00:37 -> 00:41 |  4.64s] (Pocket watch surviving & sparking GPS) [S16_H4SeaWatchClose.mp4, S16_H4SeaWatchClose.jpg]
+      台词(L7..7): So how did his pocket watch survive and spark modern GPS?
+  [00:41 -> 00:46 |  4.46s] (Tap below to see hidden mechanism) [S19_GPSSatellitesOrbit.mp4, S19_GPSSatellitesOrbit.jpg]
+      台词(L8..8): Tap below to see the hidden mechanism!

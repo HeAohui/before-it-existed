@@ -1,0 +1,14 @@
+# Layer 6 Audio-Visual Sync Audit Report (0.00s Sentence-Bound Timeline)
+
+
+## EP06_Shorts (Act Start: 0.00s)
+  [00:00 -> 00:06 |  6.39s] (1286 Italian rivet spectacles) [S07_VeniceGlassWorkshop.mp4, S08_RivetSpectaclesClose.jpg]
+      台词(L0..0): Around 1286, Italian glassmakers finally linked two tiny lenses with an iron rivet.
+  [00:06 -> 00:08 |  2.52s] (No earpieces nose pinch) [S09_PinchingNoseFall.mp4, S09_PinchingNoseFall.jpg]
+      台词(L1..1): Brilliant—except there were no earpieces!
+  [00:08 -> 00:16 |  7.41s] (1727 temple arms hands-free) [S12_LondonTempleArms.mp4, S12_LondonTempleArms.jpg]
+      台词(L2..2): You had to pinch them painfully onto your nose until 1727, when temple arms finally freed our hands.
+  [00:16 -> 00:21 |  5.52s] (Glass shells to kitchen-table hydrogel) [S17_BlownGlassContact.jpg, S18_KitchenTableHydrogel.mp4]
+      台词(L3..3): From glass shells that suffocated eyeballs to soft lenses spun on a kitchen-table toy motor—
+  [00:21 -> 00:24 |  2.65s] (Watch full story linked below) [S19_SoftLensFingertip.jpg]
+      台词(L4..4): watch the full story linked right below!
