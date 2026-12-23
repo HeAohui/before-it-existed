@@ -171,3 +171,66 @@ def write_av_sync_audit(audit_by_act, act_starts, out_path):
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines_out) + "\n")
     print(f"==> LAYER 6 AV SYNC QA PASS: Written audit report -> {out_path}")
+
+
+def build_sentence_timings_from_words(words, script_lines, out_timings_json):
+    """
+    Converts word-level ASR timestamps (e.g. ElevenLabs `creative_transcribe_audio`
+    or Whisper `[{"word"/"text": ..., "start": float, "end": float}, ...]`)
+    into the exact `<act>.timings.json` sentence format consumed by
+    `resolve_sentence_spans()` and SRT generators.
+    Works for English (and any space-delimited language) so EN & ZH share the
+    exact same 0.00s Audio <-> Subtitle <-> Visual sync gate.
+    """
+    import re
+
+    def norm_tokens(s):
+        return re.findall(r"[a-z0-9]+", s.lower())
+
+    flat_words = []
+    for w in words:
+        tok_str = w.get("text") or w.get("word") or ""
+        toks = norm_tokens(tok_str)
+        if not toks:
+            continue
+        st, ed = float(w["start"]), float(w["end"])
+        for t in toks:
+            flat_words.append((t, st, ed))
+
+    if not flat_words:
+        raise ValueError("build_sentence_timings_from_words: no valid word timestamps found!")
+
+    out_lines = []
+    ptr = 0
+    total_w = len(flat_words)
+
+    for line_idx, line in enumerate(script_lines):
+        toks = norm_tokens(line)
+        if not toks:
+            continue
+        first_tok, last_tok = toks[0], toks[-1]
+        # Find start near ptr (bounded search window to avoid jumping across acts)
+        st_idx = ptr
+        for j in range(ptr, min(total_w, ptr + 8)):
+            if flat_words[j][0] == first_tok:
+                st_idx = j
+                break
+        approx_end = min(total_w - 1, st_idx + len(toks) - 1)
+        ed_idx = approx_end
+        best_dist = 999
+        for j in range(max(st_idx, approx_end - 5), min(total_w, approx_end + 6)):
+            if flat_words[j][0] == last_tok and abs(j - approx_end) < best_dist:
+                best_dist = abs(j - approx_end)
+                ed_idx = j
+        out_lines.append({
+            "index": line_idx,
+            "start": round(flat_words[st_idx][1], 3),
+            "end": round(flat_words[ed_idx][2], 3),
+            "text": line.strip(),
+        })
+        ptr = min(total_w - 1, ed_idx + 1)
+
+    os.makedirs(os.path.dirname(out_timings_json), exist_ok=True)
+    with open(out_timings_json, "w", encoding="utf-8") as f:
+        json.dump({"lines": out_lines}, f, ensure_ascii=False, indent=2)
+    return out_lines
