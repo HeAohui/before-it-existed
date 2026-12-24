@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Volcengine Doubao TTS 3.0 (seed-tts-2.0) reusable client for Before It Existed (Chinese Edition).
-Default voice: 云舟 3.0 (zh_male_m191_uranus_bigtts)
+Volcengine Doubao TTS 3.0 (seed-tts-2.0) reusable client for Before It Existed (EN & ZH Editions).
+Default ZH voice: 云舟 3.0 (zh_male_m191_uranus_bigtts)
+Default EN voice: Audiobook Akello Stone (multi_male_audiobookakellostone_v3_uranus_bigtts)
 Supports both single-block synthesis and per-sentence exact-timing synthesis (0.000s subtitle drift!).
 """
 
@@ -16,6 +17,9 @@ import urllib.request
 
 ROOT_DIR = "/Users/hectorhe/万物进化"
 API_URL = "https://openspeech.bytedance.com/api/v3/tts/unidirectional"
+API_URL_V3 = "https://voice.cn-beijing.volces.com/api/v3/text-to-speech/{speaker}/streaming"
+DEFAULT_ZH_SPEAKER = "zh_male_m191_uranus_bigtts"
+DEFAULT_EN_SPEAKER = "multi_male_audiobookakellostone_v3_uranus_bigtts"
 
 
 def load_env(env_path=None):
@@ -47,37 +51,57 @@ def synthesize_to_mp3(
     loudness_rate: int = 0,
     sample_rate: int = 24000,
     api_key: str = None,
+    lang: str = "zh",
 ) -> str:
-    """Synthesize Chinese text to an MP3 file using Volcengine V3 unidirectional API."""
+    """Synthesize EN or ZH text to an MP3 file using Volcengine V3 unidirectional API."""
     load_env()
     key = api_key or os.environ.get("VOLC_TTS_API_KEY")
     if not key:
         raise RuntimeError("Missing VOLC_TTS_API_KEY in environment or .env")
 
-    rid = resource_id or os.environ.get("VOLC_TTS_RESOURCE_ID", "seed-tts-2.0")
-    spk = speaker or os.environ.get("VOLC_TTS_SPEAKER", "zh_male_m191_uranus_bigtts")
+    if speaker:
+        spk = speaker
+    elif lang == "en":
+        spk = os.environ.get("VOLC_TTS_SPEAKER_EN", DEFAULT_EN_SPEAKER)
+    else:
+        spk = os.environ.get("VOLC_TTS_SPEAKER", DEFAULT_ZH_SPEAKER)
 
-    headers = {
-        "Content-Type": "application/json",
-        "X-Api-Key": key,
-        "X-Api-Resource-Id": rid,
-    }
-    payload = {
-        "user": {"uid": "before_it_existed_zh"},
-        "req_params": {
+    if "_v3_uranus_bigtts" in spk:
+        # Doubao Seed-TTS 3.0 streaming endpoint
+        url = API_URL_V3.format(speaker=spk)
+        headers = {
+            "Content-Type": "application/json",
+            "X-Api-Key": key,
+        }
+        payload = {
             "text": text.strip(),
-            "speaker": spk,
-            "audio_params": {
-                "format": "mp3",
-                "sample_rate": sample_rate,
-                "speech_rate": speech_rate,
-                "loudness_rate": loudness_rate,
+            "model_id": os.environ.get("VOLC_TTS_MODEL_V3", "doubao-seed-tts-3.0"),
+            "enable_subtitle": False,
+        }
+    else:
+        url = API_URL
+        rid = resource_id or os.environ.get("VOLC_TTS_RESOURCE_ID", "seed-tts-2.0")
+        headers = {
+            "Content-Type": "application/json",
+            "X-Api-Key": key,
+            "X-Api-Resource-Id": rid,
+        }
+        payload = {
+            "user": {"uid": f"before_it_existed_{lang}"},
+            "req_params": {
+                "text": text.strip(),
+                "speaker": spk,
+                "audio_params": {
+                    "format": "mp3",
+                    "sample_rate": sample_rate,
+                    "speech_rate": speech_rate,
+                    "loudness_rate": loudness_rate,
+                },
             },
-        },
-    }
+        }
 
     req = urllib.request.Request(
-        API_URL,
+        url,
         data=json.dumps(payload).encode("utf-8"),
         headers=headers,
         method="POST",
@@ -101,9 +125,11 @@ def synthesize_to_mp3(
             obj = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if obj.get("data"):
+        if obj.get("event") == "audio" and obj.get("audio"):
+            audio_chunks.extend(base64.b64decode(obj["audio"]))
+        elif obj.get("data"):
             audio_chunks.extend(base64.b64decode(obj["data"]))
-        elif obj.get("code") not in (0, 20000000, None):
+        elif obj.get("event") == "error" or obj.get("code") not in (0, 20000000, None):
             raise RuntimeError(f"Volc TTS API Error: {obj}")
 
     if not audio_chunks:
@@ -122,6 +148,7 @@ def synthesize_lines_with_exact_timings(
     gap_sec: float = 0.14,
     speaker: str = None,
     speech_rate: int = 0,
+    lang: str = "zh",
 ):
     """
     Synthesize each subtitle sentence individually, trim leading/trailing silence,
@@ -142,7 +169,7 @@ def synthesize_lines_with_exact_timings(
         for i, line in enumerate(lines):
             raw_mp3 = os.path.join(tmp, f"raw_{i:03d}.mp3")
             clean_wav = os.path.join(tmp, f"clean_{i:03d}.wav")
-            synthesize_to_mp3(line, raw_mp3, speaker=speaker, speech_rate=speech_rate)
+            synthesize_to_mp3(line, raw_mp3, speaker=speaker, speech_rate=speech_rate, lang=lang)
             # Trim excess leading/trailing silence cleanly and normalize to 48kHz PCM for frame-exact concat
             subprocess.run([
                 "ffmpeg", "-y", "-v", "error",
